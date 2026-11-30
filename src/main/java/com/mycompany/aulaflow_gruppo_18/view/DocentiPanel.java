@@ -3,8 +3,8 @@
  * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca dei docenti.
  *
  * Implementa l'interfaccia utente relativa ai casi d'uso UC3 e UC4.
- * @author Gruppo 18
- * @date 2026-12-07
+ * @author Gruppo 18 - Davide Galiano
+ * @date 2026-11-30
  * @version 1.0
  */
 package com.mycompany.aulaflow_gruppo_18.view;
