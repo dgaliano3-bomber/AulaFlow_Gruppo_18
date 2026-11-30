@@ -1,14 +1,22 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file TipoAttivita.java
+ * @brief Enumerazione delle tipologie di attività prenotabili in un'aula.
+ *
+ * Definisce le categorie ammesse per una prenotazione universitaria (FR9).
+ * @author Gruppo 18 LIVIO DEL GIUDICE
+ * @date 2026-30-11
+ * @version 1.0
  */
+
 package com.mycompany.aulaflow_gruppo_18.model;
 
-/**
- *
- * @author david
- */
-public class TipoAttivita {
-    
+
+
+
+public enum TipoAttivita {
+    LEZIONE,   ///< Attività didattica ordinaria di un insegnamento.
+    ESAME,     ///< Appello d'esame o prova di valutazione.
+    SEMINARIO, ///< Conferenza, seminario o evento dipartimentale.
+    ALTRO      ///< Altra attività istituzionale autorizzata.
 }
+
