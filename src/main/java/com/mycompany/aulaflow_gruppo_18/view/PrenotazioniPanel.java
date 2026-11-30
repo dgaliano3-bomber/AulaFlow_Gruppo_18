@@ -3,8 +3,8 @@
  * @brief Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità.
  *
  * Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r.
- * @author Gruppo 18
- * @date 2026-12-07
+ * @author Gruppo 18 - Davide Galiano
+ * @date 2026-30-11
  * @version 1.0
  */
 package com.mycompany.aulaflow_gruppo_18.view;
