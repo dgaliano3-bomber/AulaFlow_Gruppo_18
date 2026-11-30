@@ -1,14 +1,41 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
+/**
+ * @file PrenotazioniPanel.java
+ * @brief Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità.
+ *
+ * Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r.
+ * @author Gruppo 18
+ * @date 2026-12-07
+ * @version 1.0
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
-/**
- *
- * @author david
- */
-public class PrenotazioniPanel {
-    
+import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
+import javax.swing.JPanel;
+
+public class PrenotazioniPanel extends JPanel {
+
+    private final Segreteria segreteria; ///< Riferimento alla facade Segreteria.
+
+    /**
+     * @brief Costruisce il pannello di gestione delle prenotazioni.
+     * @param[in] segreteria Istanza della facade Segreteria.
+     * @pre segreteria != null
+     */
+    public PrenotazioniPanel(Segreteria segreteria) {
+        this.segreteria = segreteria;
+    }
+
+    /**
+     * @brief Ricarica nella tabella grafica le prenotazioni filtrate e ordinate (FR15).
+     */
+    public void aggiornaTabella() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
+
+    /**
+     * @brief Aggiorna i menu a tendina con le aule e i docenti attualmente registrati.
+     */
+    public void aggiornaComboBoxAnagrafiche() {
+        throw new UnsupportedOperationException("Da implementare");
+    }
 }
