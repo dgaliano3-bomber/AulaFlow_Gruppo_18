@@ -2,7 +2,7 @@
 
 <ClassDiagram name="AulaFlow_Gruppo_18">
   <ClassDiagramComponents>
-    <Class name="AulaFlowException" package="com.mycompany.aulaflow_gruppo_18.exception" visibility="public" xPosition="20.0" yPosition="20.0">
+    <Class name="AulaFlowException" package="com.mycompany.aulaflow_gruppo_18.exception" visibility="public" xPosition="3280.0" yPosition="58.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
       </Fields>
@@ -17,7 +17,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="ArchivioDati" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="320.0" yPosition="20.0">
+    <Class name="ArchivioDati" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="2158.0" yPosition="2322.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="aule" type="Map&lt;String, Aula&gt;" visibility="private" isFinal="true"/>
@@ -33,7 +33,7 @@
         <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Aula" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Class name="Aula" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="71.0" yPosition="2573.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="codice" type="String" visibility="private" isFinal="true"/>
@@ -74,7 +74,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Docente" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="920.0" yPosition="20.0">
+    <Class name="Docente" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="3314.0" yPosition="2473.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="email" type="String" visibility="private" isFinal="true"/>
@@ -103,7 +103,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1220.0" yPosition="20.0">
+    <Class name="Prenotazione" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1380.0" yPosition="2674.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="id" type="String" visibility="private" isFinal="true"/>
@@ -153,23 +153,7 @@
         </Method>
       </Methods>
     </Class>
-    <Enum name="TipoAttivita" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1520.0" yPosition="20.0">
-      <Literals>
-        <Literal name="LEZIONE"/>
-        <Literal name="ESAME"/>
-        <Literal name="SEMINARIO"/>
-        <Literal name="ALTRO"/>
-      </Literals>
-    </Enum>
-    <Interface name="ArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="1820.0" yPosition="20.0">
-      <Methods>
-        <Method name="salva" returnType="void" visibility="package">
-          <Argument type="ArchivioDati" name="archivio"/>
-        </Method>
-        <Method name="carica" returnType="ArchivioDati" visibility="package"/>
-      </Methods>
-    </Interface>
-    <Class name="FileArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2120.0" yPosition="20.0">
+    <Class name="FileArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2748.0" yPosition="1785.0">
       <Fields>
         <Field name="percorsoFile" type="String" visibility="private" isFinal="true"/>
       </Fields>
@@ -185,7 +169,7 @@
         <Method name="carica" returnType="ArchivioDati" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="AulaDocenteService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="20.0" yPosition="420.0">
+    <Class name="AulaDocenteService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="71.0" yPosition="1760.0">
       <Fields>
         <Field name="archivio" type="ArchivioDati" visibility="private" isFinal="true"/>
       </Fields>
@@ -231,7 +215,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioneService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="320.0" yPosition="420.0">
+    <Class name="PrenotazioneService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="948.0" yPosition="1631.0">
       <Fields>
         <Field name="archivio" type="ArchivioDati" visibility="private" isFinal="true"/>
       </Fields>
@@ -280,7 +264,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Segreteria" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="620.0" yPosition="420.0">
+    <Class name="Segreteria" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="1054.0" yPosition="1009.0">
       <Fields>
         <Field name="archivio" type="ArchivioDati" visibility="private" isFinal="true"/>
         <Field name="repository" type="ArchivioRepository" visibility="private" isFinal="true"/>
@@ -364,7 +348,7 @@
         <Method name="salva" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="AulePanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="920.0" yPosition="420.0">
+    <Class name="AulePanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="167.0" yPosition="612.0">
       <Fields>
         <Field name="segreteria" type="Segreteria" visibility="private" isFinal="true"/>
       </Fields>
@@ -377,7 +361,7 @@
         <Method name="aggiornaTabella" returnType="void" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="DocentiPanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="1220.0" yPosition="420.0">
+    <Class name="DocentiPanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="1533.0" yPosition="612.0">
       <Fields>
         <Field name="segreteria" type="Segreteria" visibility="private" isFinal="true"/>
       </Fields>
@@ -390,7 +374,7 @@
         <Method name="aggiornaTabella" returnType="void" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="MainFrame" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="1520.0" yPosition="420.0">
+    <Class name="MainFrame" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="1478.0" yPosition="24.0">
       <Fields>
         <Field name="segreteria" type="Segreteria" visibility="private" isFinal="true"/>
         <Field name="tabbedPane" type="JTabbedPane" visibility="private" isFinal="true"/>
@@ -410,7 +394,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioniPanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="1820.0" yPosition="420.0">
+    <Class name="PrenotazioniPanel" package="com.mycompany.aulaflow_gruppo_18.view" visibility="public" xPosition="2837.0" yPosition="593.0">
       <Fields>
         <Field name="segreteria" type="Segreteria" visibility="private" isFinal="true"/>
       </Fields>
@@ -424,47 +408,57 @@
         <Method name="aggiornaComboBoxAnagrafiche" returnType="void" visibility="public"/>
       </Methods>
     </Class>
+    <Interface name="ArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2779.0" yPosition="1161.0">
+      <Methods>
+        <Method name="salva" returnType="void" visibility="package">
+          <Argument type="ArchivioDati" name="archivio"/>
+        </Method>
+        <Method name="carica" returnType="ArchivioDati" visibility="package"/>
+      </Methods>
+    </Interface>
+    <Enum name="TipoAttivita" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1429.0" yPosition="3383.0">
+      <Literals>
+        <Literal name="LEZIONE"/>
+        <Literal name="ESAME"/>
+        <Literal name="SEMINARIO"/>
+        <Literal name="ALTRO"/>
+      </Literals>
+    </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <HasRelation name="repository" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenti" source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="Map&lt;String, Docente&gt;"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.DocentiPanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="docente" source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioniPanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.PrenotazioniPanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository"/>
+    <HasRelation name="docenti" source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="Map&lt;String, Docente&gt;"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Docente" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="aulaDocenteService" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioniPanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.PrenotazioniPanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Aula" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioni" source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Docente" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.PrenotazioniPanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.AulePanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Aula" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="repository" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aula" source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="aule" source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="Map&lt;String, Aula&gt;"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.PrenotazioniPanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioneService" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository"/>
-    <HasRelation name="aula" source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aulePanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.AulePanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docentiPanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.DocentiPanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="tipoAttivita" source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.DocentiPanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="archivio" source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="com.mycompany.aulaflow_gruppo_18.service.Segreteria" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="tipoAttivita" source="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" target="com.mycompany.aulaflow_gruppo_18.model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="segreteria" source="com.mycompany.aulaflow_gruppo_18.view.AulePanel" target="com.mycompany.aulaflow_gruppo_18.service.Segreteria" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aulePanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.AulePanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService" target="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docentiPanel" source="com.mycompany.aulaflow_gruppo_18.view.MainFrame" target="com.mycompany.aulaflow_gruppo_18.view.DocentiPanel" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="com.mycompany.aulaflow_gruppo_18.service.PrenotazioneService" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioni" source="com.mycompany.aulaflow_gruppo_18.model.ArchivioDati" target="com.mycompany.aulaflow_gruppo_18.model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
   </ClassDiagramRelations>
 </ClassDiagram>
