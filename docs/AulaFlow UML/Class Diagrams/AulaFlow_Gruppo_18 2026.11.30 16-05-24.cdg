@@ -2,7 +2,7 @@
 
 <ClassDiagram name="AulaFlow_Gruppo_18">
   <ClassDiagramComponents>
-    <Class name="AulaFlowException" package="com.mycompany.aulaflow_gruppo_18.exception" visibility="public" xPosition="2509.0" yPosition="2391.0">
+    <Class name="AulaFlowException" package="com.mycompany.aulaflow_gruppo_18.exception" visibility="public" xPosition="488.0" yPosition="154.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
       </Fields>
@@ -17,7 +17,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="ArchivioDati" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1496.0" yPosition="1731.0">
+    <Class name="ArchivioDati" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1389.0" yPosition="1759.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="aule" type="Map&lt;String, Aula&gt;" visibility="private" isFinal="true"/>
@@ -33,7 +33,7 @@
         <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Aula" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="333.0" yPosition="1686.0">
+    <Class name="Aula" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="488.0" yPosition="1686.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="codice" type="String" visibility="private" isFinal="true"/>
@@ -74,7 +74,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Docente" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="2521.0" yPosition="1686.0">
+    <Class name="Docente" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="2240.0" yPosition="1702.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="email" type="String" visibility="private" isFinal="true"/>
@@ -103,7 +103,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1187.0" yPosition="2065.0">
+    <Class name="Prenotazione" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="1120.0" yPosition="2092.0">
       <Fields>
         <Field name="serialVersionUID" type="long" visibility="private" isStatic="true" isFinal="true"/>
         <Field name="id" type="String" visibility="private" isFinal="true"/>
@@ -153,7 +153,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="FileArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2555.0" yPosition="1415.0">
+    <Class name="FileArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2293.0" yPosition="1407.0">
       <Fields>
         <Field name="percorsoFile" type="String" visibility="private" isFinal="true"/>
       </Fields>
@@ -169,7 +169,7 @@
         <Method name="carica" returnType="ArchivioDati" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="AulaDocenteService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="202.0" yPosition="1233.0">
+    <Class name="AulaDocenteService" package="com.mycompany.aulaflow_gruppo_18.service" visibility="public" xPosition="277.0" yPosition="1221.0">
       <Fields>
         <Field name="archivio" type="ArchivioDati" visibility="private" isFinal="true"/>
       </Fields>
@@ -408,7 +408,7 @@
         <Method name="aggiornaComboBoxAnagrafiche" returnType="void" visibility="public"/>
       </Methods>
     </Class>
-    <Interface name="ArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2617.0" yPosition="1180.0">
+    <Interface name="ArchivioRepository" package="com.mycompany.aulaflow_gruppo_18.persistence" visibility="public" xPosition="2298.0" yPosition="1189.0">
       <Methods>
         <Method name="salva" returnType="void" visibility="package">
           <Argument type="ArchivioDati" name="archivio"/>
@@ -416,7 +416,7 @@
         <Method name="carica" returnType="ArchivioDati" visibility="package"/>
       </Methods>
     </Interface>
-    <Enum name="TipoAttivita" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="665.0" yPosition="2288.0">
+    <Enum name="TipoAttivita" package="com.mycompany.aulaflow_gruppo_18.model" visibility="public" xPosition="714.0" yPosition="2317.0">
       <Literals>
         <Literal name="LEZIONE"/>
         <Literal name="ESAME"/>
