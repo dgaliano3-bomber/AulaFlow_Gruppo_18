@@ -5,12 +5,16 @@
  * Implementa l'interfaccia utente relativa ai casi d'uso UC1 e UC2.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import javax.swing.JPanel;
+
+/**
+ * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule.
+ */
 
 public class AulePanel extends JPanel {
 

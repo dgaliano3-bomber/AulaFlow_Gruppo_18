@@ -6,13 +6,17 @@
  * e coordina l'aggiornamento sincronizzato delle viste.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
+
+/**
+ * @brief Finestra principale dell'applicazione grafica Swing organizzata a schede (NFR1).
+ */
 
 public class MainFrame extends JFrame {
 
