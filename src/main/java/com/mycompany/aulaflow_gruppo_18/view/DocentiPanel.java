@@ -4,13 +4,17 @@
  *
  * Implementa l'interfaccia utente relativa ai casi d'uso UC3 e UC4.
  * @author Gruppo 18 - Davide Galiano
- * @date 2026-11-30
- * @version 1.0
+ * @date 2026-30-11
+ * @version 1.2
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import javax.swing.JPanel;
+
+/**
+ * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca dei docenti.
+ */
 
 public class DocentiPanel extends JPanel {
 

@@ -1,11 +1,11 @@
- /*
+ /**
  * @file ArchivioRepository.java
  * @brief Interfaccia per la persistenza dell'archivio dati.
  *
  * Disaccoppia la logica applicativa dal meccanismo fisico di memorizzazione (FR18).
  * @author Gruppo 18 Damiano Calabrese
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 package com.mycompany.aulaflow_gruppo_18.persistence;
 import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;

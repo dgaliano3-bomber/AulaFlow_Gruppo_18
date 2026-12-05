@@ -5,12 +5,16 @@
  * Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import javax.swing.JPanel;
+
+/**
+ * @brief Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità.
+ */
 
 public class PrenotazioniPanel extends JPanel {
 
