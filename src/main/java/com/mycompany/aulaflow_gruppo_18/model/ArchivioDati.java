@@ -6,7 +6,7 @@
  * salvataggio e il caricamento unitario su file (FR18).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
@@ -17,6 +17,7 @@ import java.util.Map;
 
 /**
  * @invariant aule != null && docenti != null && prenotazioni != null
+ * @brief Contenitore aggregato serializzabile dell'intero archivio del sistema.
  */
 public class ArchivioDati implements Serializable {
 

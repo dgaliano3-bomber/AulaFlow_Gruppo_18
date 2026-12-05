@@ -6,7 +6,7 @@
  * gestendo l'appartenenza a una serie ricorrente e il calcolo delle sovrapposizioni (UCV).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
@@ -17,6 +17,7 @@ import java.time.LocalTime;
 
 /**
  * @invariant aula != null && docente != null && data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
+ @brief Entità di dominio che rappresenta una singola occorrenza di prenotazione.
  */
 public class Prenotazione implements Serializable, Comparable<Prenotazione> {
 

@@ -6,7 +6,7 @@
  * l'ordinamento naturale crescente per codice identificativo (FR3).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
@@ -16,6 +16,7 @@ import java.io.Serializable;
 
 /**
  * @invariant codice != null && !codice.trim().isEmpty() && capienza > 0
+ * @brief Entità di dominio che rappresenta un'aula universitaria.
  */
 public class Aula implements Serializable, Comparable<Aula> {
 

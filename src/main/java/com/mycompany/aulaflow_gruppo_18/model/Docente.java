@@ -6,7 +6,7 @@
  * e il cognome del docente (FR5), definendo l'ordinamento per cognome e nome (FR7).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
@@ -17,6 +17,7 @@ import java.io.Serializable;
 
 /**
  * @invariant email != null && email.contains("@") && nome != null && cognome != null
+ * @brief Entità di dominio che rappresenta un docente universitario.
  */
 public class Docente implements Serializable, Comparable<Docente> {
 
