@@ -6,7 +6,7 @@
  * atomico (UC6, UC6r), controllo sovrapposizioni (UCV), filtri (UC7) e cancellazioni (UC8, UC8r).
  * @author mbello18 Gruppo 18
  * @date 2026-30-11
- * @version 1.0
+ * @version 1.1
  */
 package com.mycompany.aulaflow_gruppo_18.service;
 
@@ -21,6 +21,7 @@ import java.time.LocalTime;
 import java.util.List;
 
 /**
+ * @brief Servizio applicativo per la gestione delle prenotazioni e dei conflitti orari.
  * @invariant archivio != null
  */
 public class PrenotazioneService {
