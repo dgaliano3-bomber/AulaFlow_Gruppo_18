@@ -10,8 +10,9 @@
 package com.mycompany.aulaflow_gruppo_18.persistence;
 import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
 import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
-
-
+/**
+@brief Interfaccia per la persistenza dell'archivio dati.
+*/
 public interface ArchivioRepository {
     /**
      * @brief Salva in modo persistente lo stato corrente dell'archivio.
