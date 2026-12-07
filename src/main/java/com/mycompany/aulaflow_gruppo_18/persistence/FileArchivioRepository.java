@@ -8,10 +8,19 @@
  * @date 2026-30-11
  * @version 2.0
  */
+
 package com.mycompany.aulaflow_gruppo_18.persistence;
 
 import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
 import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 
 /**
  * @brief Implementazione della persistenza tramite serializzazione binaria su file.
