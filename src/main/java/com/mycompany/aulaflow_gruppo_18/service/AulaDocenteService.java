@@ -17,7 +17,7 @@ import com.mycompany.aulaflow_gruppo_18.model.Docente;
 import com.mycompany.aulaflow_gruppo_18.model.Prenotazione;
 import java.util.List;
 import java.util.Collections;
-import java.util.List;
+import java.util.ArrayList;
 import java.util.Locale;
 /**
  * @brief Servizio applicativo per la gestione delle anagrafiche di aule e docenti.
