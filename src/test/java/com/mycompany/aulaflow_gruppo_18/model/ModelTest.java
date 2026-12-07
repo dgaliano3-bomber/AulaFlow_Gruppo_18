@@ -6,7 +6,7 @@
  * e logica di rilevamento delle sovrapposizioni orarie (FR1, FR5, FR7, FR9, FR15, UCV).
  * @author Gruppo 18 Damiano Calabrese
  * @date 2026-7-12
- * @version 2.0
+ * @version 1.0
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
