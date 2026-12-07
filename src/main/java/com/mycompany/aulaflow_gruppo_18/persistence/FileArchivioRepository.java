@@ -18,7 +18,7 @@ import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
  * @invariant percorsoFile != null && !percorsoFile.trim().isEmpty()
  */
 public class FileArchivioRepository implements ArchivioRepository {
-
+    
     private final String percorsoFile; ///< Percorso su file system dell'archivio binario.
 
     /**
@@ -27,7 +27,10 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @pre percorsoFile != null && !percorsoFile.trim().isEmpty()
      */
     public FileArchivioRepository(String percorsoFile) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (percorsoFile == null || percorsoFile.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il percorso del file non può essere nullo o vuoto.");
+        }
+        this.percorsoFile = percorsoFile.trim();
     }
 
     /**
@@ -40,7 +43,30 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public void salva(ArchivioDati archivio) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+        if (archivio == null) {
+            throw new AulaFlowException("Impossibile salvare un archivio dati nullo.");
+        }
+
+        File destinazione = new File(percorsoFile);
+        
+        File temporaneo = new File(percorsoFile + ".tmp");
+
+        try {
+            if (destinazione.getParentFile() != null) {
+                destinazione.getParentFile().mkdirs();
+            }
+
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(temporaneo))) {
+                
+                oos.writeObject(archivio);
+            }
+
+            Files.move(temporaneo.toPath(), destinazione.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } 
+        catch (IOException e) {
+            temporaneo.delete();
+            throw new AulaFlowException("Errore durante il salvataggio dell'archivio su file.", e);
+        }
     }
 
     /**
@@ -52,6 +78,24 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public ArchivioDati carica() throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+       
+        File sorgente = new File(percorsoFile);
+
+        if (!sorgente.exists()) {
+            return new ArchivioDati();
+        }
+
+        try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(sorgente))) {
+            Object letto = ois.readObject();
+            if (!(letto instanceof ArchivioDati)) {
+                throw new AulaFlowException("Il file dell'archivio non contiene dati validi.");
+            }
+            return (ArchivioDati) letto;
+        } 
+        catch (IOException | ClassNotFoundException | ClassCastException e) {
+            throw new AulaFlowException("Errore durante il caricamento dell'archivio: file corrotto o illeggibile.", e);
+        }
     }
+
+  
 }
