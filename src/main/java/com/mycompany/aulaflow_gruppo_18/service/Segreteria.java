@@ -6,7 +6,7 @@
  * e garantisce il salvataggio automatico su file dopo ogni operazione di modifica (FR18).
  * @author  mbello18 Gruppo 18
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 package com.mycompany.aulaflow_gruppo_18.service;
 
@@ -39,7 +39,17 @@ public class Segreteria {
      * @pre repository != null
      */
     public Segreteria(ArchivioRepository repository) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+       if (repository == null) {
+            throw new IllegalArgumentException("Il repository di persistenza non può essere nullo.");
+        }
+        this.repository = repository;
+        ArchivioDati caricato = repository.carica();
+        if (caricato == null) {
+            throw new AulaFlowException("Impossibile inizializzare l'archivio dati dal repository.");
+        }
+        this.archivio = caricato;
+        this.aulaDocenteService = new AulaDocenteService(this.archivio);
+        this.prenotazioneService = new PrenotazioneService(this.archivio);
     }
 
     /**
@@ -49,7 +59,8 @@ public class Segreteria {
      * @pre aula != null
      */
     public void aggiungiAula(Aula aula) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+  aulaDocenteService.inserisciAula(aula);
+        salva();
     }
 
     /**
@@ -63,7 +74,8 @@ public class Segreteria {
      */
     public void aggiornaAula(String codice, String nuovoNome, String nuovoEdificio,
                              String nuovoPiano, int nuovaCapienza) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+ aulaDocenteService.modificaAula(codice, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza);
+        salva();
     }
 
     /**
@@ -72,7 +84,8 @@ public class Segreteria {
      * @throws AulaFlowException Se l'aula ha prenotazioni attive o non esiste.
      */
     public void rimuoviAula(String codice) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+  aulaDocenteService.eliminaAula(codice);
+        salva();    
     }
 
     /**
@@ -80,7 +93,8 @@ public class Segreteria {
      * @return Lista ordinata delle aule.
      */
     public List<Aula> getAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        return aulaDocenteService.getElencoAuleOrdinato();
+    
     }
 
     /**
@@ -92,7 +106,7 @@ public class Segreteria {
      * @throws AulaFlowException Se la capienza minima non è valida.
      */
     public List<Aula> cercaAule(String nome, String codice, Integer capienzaMinima) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+        return aulaDocenteService.cercaAule(nome, codice, capienzaMinima);
     }
 
     /**
@@ -101,7 +115,8 @@ public class Segreteria {
      * @throws AulaFlowException Se l'e-mail è già presente o non valida.
      */
     public void aggiungiDocente(Docente docente) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+  aulaDocenteService.inserisciDocente(docente);
+        salva();    
     }
 
     /**
@@ -112,7 +127,8 @@ public class Segreteria {
      * @throws AulaFlowException Se il docente non esiste o i dati sono vuoti.
      */
     public void aggiornaDocente(String email, String nuovoNome, String nuovoCognome) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+ aulaDocenteService.modificaDocente(email, nuovoNome, nuovoCognome);
+        salva();    
     }
 
     /**
@@ -121,15 +137,16 @@ public class Segreteria {
      * @throws AulaFlowException Se il docente ha prenotazioni attive o non esiste.
      */
     public void rimuoviDocente(String email) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+        aulaDocenteService.eliminaDocente(email);
+        salva();    
+        }
 
     /**
      * @brief Restituisce tutti i docenti ordinati per cognome e nome (FR7).
      * @return Lista ordinata dei docenti.
      */
     public List<Docente> getDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return aulaDocenteService.getElencoDocentiOrdinato();
     }
 
     /**
@@ -138,7 +155,7 @@ public class Segreteria {
      * @return Lista ordinata dei docenti trovati.
      */
     public List<Docente> cercaDocenti(String filtroTestuale) {
-        throw new UnsupportedOperationException("Da implementare");
+        return aulaDocenteService.cercaDocenti(filtroTestuale);
     }
 
     /**
@@ -150,7 +167,7 @@ public class Segreteria {
      * @throws AulaFlowException Se l'intervallo orario non è valido.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+        return prenotazioneService.cercaAuleDisponibili(data, oraInizio, oraFine);
     }
 
     /**
@@ -168,7 +185,10 @@ public class Segreteria {
     public Prenotazione prenotaSingola(Aula aula, Docente docente, TipoAttivita tipo,
                                        String denominazione, LocalDate data,
                                        LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+  Prenotazione creata = prenotazioneService.inserisciPrenotazioneSingola(
+                aula, docente, tipo, denominazione, data, oraInizio, oraFine);
+        salva();
+        return creata;    
     }
 
     /**
@@ -188,7 +208,10 @@ public class Segreteria {
                                                 String denominazione, LocalDate dataInizio,
                                                 LocalDate dataFine, LocalTime oraInizio,
                                                 LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+  List<Prenotazione> create = prenotazioneService.inserisciPrenotazioneRicorrente(
+                aula, docente, tipo, denominazione, dataInizio, dataFine, oraInizio, oraFine);
+        salva();
+        return create;    
     }
 
     /**
@@ -198,7 +221,7 @@ public class Segreteria {
      * @return Lista cronologica delle prenotazioni filtrate.
      */
     public List<Prenotazione> getPrenotazioni(Aula aula, Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
+        return prenotazioneService.getPrenotazioniFiltrate(aula, docente);
     }
 
     /**
@@ -207,7 +230,8 @@ public class Segreteria {
      * @throws AulaFlowException Se l'occorrenza non viene trovata.
      */
     public void cancellaPrenotazioneSingola(String idPrenotazione) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+ prenotazioneService.cancellaPrenotazioneSingola(idPrenotazione);
+        salva();    
     }
 
     /**
@@ -216,6 +240,15 @@ public class Segreteria {
      * @throws AulaFlowException Se l'occorrenza non viene trovata.
      */
     public void cancellaSerieFutura(String idPrenotazione) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+         prenotazioneService.cancellaSerieFutura(idPrenotazione);
+        salva();
+    }
+
+    /**
+     * @brief Salva lo stato corrente dell'archivio tramite il repository configurato.
+     * @throws AulaFlowException Se si verifica un errore durante la persistenza su file.
+     */
+    private void salva() throws AulaFlowException {
+        repository.salva(archivio);
     }
 }
