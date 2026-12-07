@@ -6,7 +6,7 @@
  * in caso di errori di I/O (NFR3).
  * @author Gruppo 18 Damiano Calabrese
  * @date 2026-30-11
- * @version 1.0
+ * @version 2.0
  */
 package com.mycompany.aulaflow_gruppo_18.persistence;
 
@@ -18,8 +18,8 @@ import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
  * @invariant percorsoFile != null && !percorsoFile.trim().isEmpty()
  */
 public class FileArchivioRepository implements ArchivioRepository {
-
-    private final String percorsoFile; ///< Percorso su file system dell'archivio binario.
+    
+     private final String percorsoFile; ///< Percorso su file system dell'archivio binario.
 
     /**
      * @brief Costruisce il repository associato a uno specifico percorso file.
@@ -27,9 +27,11 @@ public class FileArchivioRepository implements ArchivioRepository {
      * @pre percorsoFile != null && !percorsoFile.trim().isEmpty()
      */
     public FileArchivioRepository(String percorsoFile) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
-
+        if (percorsoFile == null || percorsoFile.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il percorso del file non può essere nullo o vuoto.");
+        }
+        this.percorsoFile = percorsoFile.trim();
+    } 
     /**
      * @brief Salva l'archivio su file in modo atomico tramite file temporaneo (NFR3).
      * @param[in] archivio Archivio dati da serializzare.
@@ -40,9 +42,31 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public void salva(ArchivioDati archivio) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+        if (archivio == null) {
+            throw new AulaFlowException("Impossibile salvare un archivio dati nullo.");
+        }
+        File destinazione = new File(percorsoFile);
+        
+        File temporaneo = new File(percorsoFile + ".tmp");
 
+        try {
+            if (destinazione.getParentFile() != null) {
+                destinazione.getParentFile().mkdirs();
+            }
+
+            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(temporaneo))) {
+                oos.writeObject(archivio);
+            }
+            
+                        Files.move(temporaneo.toPath(), destinazione.toPath(), StandardCopyOption.REPLACE_EXISTING);
+        } catch (IOException e) {
+           
+            temporaneo.delete();
+           
+            throw new AulaFlowException("Errore durante il salvataggio dell'archivio su file.", e);
+        }
+    }
+    
     /**
      * @brief Carica l'archivio dal file configurato; se inesistente restituisce un archivio vuoto.
      * @return ArchivioDati caricato dal file.
@@ -52,6 +76,39 @@ public class FileArchivioRepository implements ArchivioRepository {
      */
     @Override
     public ArchivioDati carica() throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+       
+        File sorgente = new File(percorsoFile);
+
+        if (!sorgente.exists()) {
+          
+            return new ArchivioDati();
+        }
+          try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(sorgente))) {
+           
+              Object letto = ois.readObject();
+           
+            if (!(letto instanceof ArchivioDati)) {
+                
+                throw new AulaFlowException("Il file dell'archivio non contiene dati validi.");
+            }
+            return (ArchivioDati) letto;
+       
+          } catch (IOException | ClassNotFoundException | ClassCastException e) {
+            
+              throw new AulaFlowException("Errore durante il caricamento dell'archivio: file corrotto o illeggibile.", e);
+        }
+   
+    
+    
+    
     }
+    
+    
+    
+    
+    
+    
+    
+
+   
 }
