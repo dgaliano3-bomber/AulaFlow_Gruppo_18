@@ -6,7 +6,7 @@
  * atomico (UC6, UC6r), controllo sovrapposizioni (UCV), filtri (UC7) e cancellazioni (UC8, UC8r).
  * @author mbello18 Gruppo 18
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 package com.mycompany.aulaflow_gruppo_18.service;
 
@@ -18,7 +18,13 @@ import com.mycompany.aulaflow_gruppo_18.model.Prenotazione;
 import com.mycompany.aulaflow_gruppo_18.model.TipoAttivita;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 /**
  * @brief Servizio applicativo per la gestione delle prenotazioni e dei conflitti orari.
@@ -34,7 +40,10 @@ public class PrenotazioneService {
      * @pre archivio != null
      */
     public PrenotazioneService(ArchivioDati archivio) {
-        throw new UnsupportedOperationException("Da implementare");
+  if (archivio == null) {
+            throw new IllegalArgumentException("L'archivio dati non può essere nullo.");
+        }
+        this.archivio = archivio;
     }
 
     /**
@@ -54,8 +63,15 @@ public class PrenotazioneService {
     public Prenotazione inserisciPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo,
                                                       String denominazione, LocalDate data,
                                                       LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+validaParametriBase(aula, docente, tipo, denominazione, data, oraInizio, oraFine);
+
+        String id = UUID.randomUUID().toString();
+        Prenotazione nuova = new Prenotazione(id, null, aula, docente, tipo, denominazione, data, oraInizio, oraFine);
+
+        verificaSovrapposizioni(Collections.singletonList(nuova));
+        archivio.getPrenotazioni().add(nuova);
+        return nuova;    
+        }
 
     /**
      * @brief Inserisce atomicamente una serie ricorrente settimanale fino a dataFine inclusa (UC6r, NFR3).
@@ -77,8 +93,26 @@ public class PrenotazioneService {
                                                               String denominazione, LocalDate dataInizio,
                                                               LocalDate dataFine, LocalTime oraInizio,
                                                               LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+ validaParametriBase(aula, docente, tipo, denominazione, dataInizio, oraInizio, oraFine);
+        if (dataFine == null) {
+            throw new AulaFlowException("La data di fine ricorrenza non può essere nulla.");
+        }
+        if (dataFine.isBefore(dataInizio)) {
+            throw new AulaFlowException("La data di fine ricorrenza non può essere precedente alla data di inizio.");
+        }
+
+        String idSerie = UUID.randomUUID().toString();
+        List<Prenotazione> candidate = new ArrayList<>();
+
+        for (LocalDate dataCorrente = dataInizio; !dataCorrente.isAfter(dataFine); dataCorrente = dataCorrente.plusWeeks(1)) {
+            String id = UUID.randomUUID().toString();
+            candidate.add(new Prenotazione(id, idSerie, aula, docente, tipo, denominazione, dataCorrente, oraInizio, oraFine));
+        }
+
+        verificaSovrapposizioni(candidate);
+        archivio.getPrenotazioni().addAll(candidate);
+        return candidate;    
+        }
 
     /**
      * @brief Verifica che nessuna delle prenotazioni candidate generi conflitti di aula o docente (UCV).
@@ -87,7 +121,22 @@ public class PrenotazioneService {
      * @pre candidate != null
      */
     public void verificaSovrapposizioni(List<Prenotazione> candidate) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+if (candidate == null) {
+            throw new AulaFlowException("L'elenco delle prenotazioni da verificare non può essere nullo.");
+        }
+
+        List<Prenotazione> esistenti = archivio.getPrenotazioni();
+        for (int i = 0; i < candidate.size(); i++) {
+            Prenotazione cand = candidate.get(i);
+
+            for (Prenotazione esistente : esistenti) {
+                controllaConflittoCoppia(esistente, cand);
+            }
+
+            for (int j = 0; j < i; j++) {
+                controllaConflittoCoppia(candidate.get(j), cand);
+            }
+         }    
     }
 
     /**
@@ -100,8 +149,33 @@ public class PrenotazioneService {
      * @pre data != null && oraInizio != null && oraFine != null
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+if (data == null) {
+            throw new AulaFlowException("La data per la ricerca delle aule disponibili non può essere nulla.");
+        }
+        if (oraInizio == null || oraFine == null) {
+            throw new AulaFlowException("L'ora di inizio e l'ora di fine non possono essere nulle.");
+        }
+        if (!oraInizio.isBefore(oraFine)) {
+            throw new AulaFlowException("L'ora di inizio deve essere precedente all'ora di fine.");
+        }
+
+        Set<String> codiciAuleOccupate = new HashSet<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.siSovrapponeA(data, oraInizio, oraFine)) {
+                codiciAuleOccupate.add(p.getAula().getCodice());
+            }
+        }
+
+        List<Aula> auleDisponibili = new ArrayList<>();
+        for (Aula aula : archivio.getAule().values()) {
+            if (!codiciAuleOccupate.contains(aula.getCodice())) {
+                auleDisponibili.add(aula);
+            }
+        }
+
+        Collections.sort(auleDisponibili);
+        return auleDisponibili;    
+        }
 
     /**
      * @brief Restituisce le prenotazioni ordinate per data e ora, filtrate per aula e/o docente (UC7).
@@ -110,8 +184,20 @@ public class PrenotazioneService {
      * @return Lista cronologica delle prenotazioni corrispondenti.
      */
     public List<Prenotazione> getPrenotazioniFiltrate(Aula aula, Docente docente) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+  List<Prenotazione> risultati = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (aula != null && !p.getAula().getCodice().equals(aula.getCodice())) {
+                continue;
+            }
+            if (docente != null && !p.getDocente().getEmail().equalsIgnoreCase(docente.getEmail())) {
+                continue;
+            }
+            risultati.add(p);
+        }
+
+        Collections.sort(risultati);
+        return risultati;    
+        }
 
     /**
      * @brief Cancella esclusivamente la singola prenotazione specificata (UC8).
@@ -120,8 +206,21 @@ public class PrenotazioneService {
      * @pre idPrenotazione != null
      */
     public void cancellaPrenotazioneSingola(String idPrenotazione) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+if (idPrenotazione == null || idPrenotazione.trim().isEmpty()) {
+            throw new AulaFlowException("Specificare l'identificativo della prenotazione da cancellare.");
+        }
+
+        String idPulito = idPrenotazione.trim();
+        Iterator<Prenotazione> it = archivio.getPrenotazioni().iterator();
+        while (it.hasNext()) {
+            if (it.next().getId().equals(idPulito)) {
+                it.remove();
+                return;
+            }
+        }
+
+        throw new AulaFlowException("Nessuna prenotazione trovata con identificativo '" + idPulito + "'.");
+        }
 
     /**
      * @brief Cancella l'occorrenza selezionata e tutte le successive della stessa serie (UC8r).
@@ -131,6 +230,80 @@ public class PrenotazioneService {
      * @post Le occorrenze precedenti della serie restano intatte in archivio.
      */
     public void cancellaSerieFutura(String idPrenotazione) throws AulaFlowException {
-        throw new UnsupportedOperationException("Da implementare");
+   if (idPrenotazione == null || idPrenotazione.trim().isEmpty()) {
+            throw new AulaFlowException("Specificare l'identificativo della prenotazione da cancellare.");
+        }
+
+        String idPulito = idPrenotazione.trim();
+        Prenotazione riferimento = null;
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.getId().equals(idPulito)) {
+                riferimento = p;
+                break;
+            }
+        }
+
+        if (riferimento == null) {
+            throw new AulaFlowException("Nessuna prenotazione trovata con identificativo '" + idPulito + "'.");
+        }
+
+        if (!riferimento.isRicorrente()) {
+            archivio.getPrenotazioni().remove(riferimento);
+            return;
+        }
+
+        String idSerie = riferimento.getIdSerie();
+        LocalDate dataRiferimento = riferimento.getData();
+
+        Iterator<Prenotazione> it = archivio.getPrenotazioni().iterator();
+        while (it.hasNext()) {
+            Prenotazione corrente = it.next();
+            if (idSerie.equals(corrente.getIdSerie()) && !corrente.getData().isBefore(dataRiferimento)) {
+                it.remove();
+            }
+        }
+    }
+
+    private void validaParametriBase(Aula aula, Docente docente, TipoAttivita tipo,
+                                     String denominazione, LocalDate data,
+                                     LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
+        if (aula == null) {
+            throw new AulaFlowException("Selezionare un'aula valida per la prenotazione.");
+        }
+        if (docente == null) {
+            throw new AulaFlowException("Selezionare un docente responsabile per la prenotazione.");
+        }
+        if (tipo == null) {
+            throw new AulaFlowException("Selezionare una tipologia di attività valida.");
+        }
+        if (denominazione == null || denominazione.trim().isEmpty()) {
+            throw new AulaFlowException("La denominazione dell'attività non può essere vuota.");
+        }
+        if (data == null) {
+            throw new AulaFlowException("La data della prenotazione non può essere nulla.");
+        }
+        if (oraInizio == null || oraFine == null) {
+            throw new AulaFlowException("L'ora di inizio e l'ora di fine non possono essere nulle.");
+        }
+        if (!oraInizio.isBefore(oraFine)) {
+            throw new AulaFlowException("L'ora di inizio deve essere precedente all'ora di fine.");
+        }
+    }
+
+    private void controllaConflittoCoppia(Prenotazione esistente, Prenotazione candidata) throws AulaFlowException {
+        if (!esistente.siSovrapponeCon(candidata)) {
+            return;
+        }
+        if (esistente.getAula().getCodice().equals(candidata.getAula().getCodice())) {
+            throw new AulaFlowException(
+                    "Conflitto aula: l'aula '" + candidata.getAula().getCodice() + "' è già occupata il "
+                    + candidata.getData() + " nella fascia " + esistente.getOraInizio() + "-" + esistente.getOraFine() + ".");
+        }
+        if (esistente.getDocente().getEmail().equalsIgnoreCase(candidata.getDocente().getEmail())) {
+            throw new AulaFlowException(
+                    "Conflitto docente: il docente " + candidata.getDocente().getCognome() + " "
+                    + candidata.getDocente().getNome() + " è già impegnato il "
+                    + candidata.getData() + " nella fascia " + esistente.getOraInizio() + "-" + esistente.getOraFine() + ".");
+        }
     }
 }
