@@ -67,8 +67,7 @@ public class AulaDocenteService {
      * @throws AulaFlowException Se l'aula non esiste o i nuovi valori non sono validi.
      * @pre codice != null && nuovaCapienza > 0
      */
-    public void modificaAula(String codice, String nuovoNome, String nuovoEdificio,
-                             String nuovoPiano, int nuovaCapienza) throws AulaFlowException {
+    public void modificaAula(String codice, String nuovoNome, String nuovoEdificio,String nuovoPiano, int nuovaCapienza) throws AulaFlowException {
         if (codice == null || codice.trim().isEmpty()) {
             throw new AulaFlowException("Specificare il codice dell'aula da modificare.");
         }

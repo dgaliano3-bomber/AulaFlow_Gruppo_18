@@ -72,9 +72,8 @@ public class Segreteria {
      * @param[in] nuovaCapienza Nuova capienza.
      * @throws AulaFlowException Se l'aula non esiste o i dati non sono validi.
      */
-    public void aggiornaAula(String codice, String nuovoNome, String nuovoEdificio,
-                             String nuovoPiano, int nuovaCapienza) throws AulaFlowException {
- aulaDocenteService.modificaAula(codice, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza);
+    public void aggiornaAula(String codice, String nuovoNome, String nuovoEdificio,String nuovoPiano, int nuovaCapienza) throws AulaFlowException {
+        aulaDocenteService.modificaAula(codice, nuovoNome, nuovoEdificio, nuovoPiano, nuovaCapienza);
         salva();
     }
 
@@ -204,12 +203,8 @@ public class Segreteria {
      * @return Lista delle occorrenze create.
      * @throws AulaFlowException Se almeno un'occorrenza è in conflitto.
      */
-    public List<Prenotazione> prenotaRicorrente(Aula aula, Docente docente, TipoAttivita tipo,
-                                                String denominazione, LocalDate dataInizio,
-                                                LocalDate dataFine, LocalTime oraInizio,
-                                                LocalTime oraFine) throws AulaFlowException {
-  List<Prenotazione> create = prenotazioneService.inserisciPrenotazioneRicorrente(
-                aula, docente, tipo, denominazione, dataInizio, dataFine, oraInizio, oraFine);
+    public List<Prenotazione> prenotaRicorrente(Aula aula, Docente docente, TipoAttivita tipo,String denominazione, LocalDate dataInizio,LocalDate dataFine, LocalTime oraInizio,LocalTime oraFine) throws AulaFlowException {
+  List<Prenotazione> create = prenotazioneService.inserisciPrenotazioneRicorrente(aula, docente, tipo, denominazione, dataInizio, dataFine, oraInizio, oraFine);
         salva();
         return create;    
     }

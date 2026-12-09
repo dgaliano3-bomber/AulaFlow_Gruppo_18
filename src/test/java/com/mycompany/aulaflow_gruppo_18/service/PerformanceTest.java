@@ -11,6 +11,17 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+
+/**
+ * Verifica le prestazioni dei servizi rispetto al requisito NFR5.
+ * Il setup prepara 10.000 prenotazioni in memoria; il tempo viene misurato
+ * solo durante le operazioni sotto verifica, escludendo la preparazione dei dati.
+ */
 public class PerformanceTest {
 
     private static final int NUMERO_PRENOTAZIONI = 10_000;
@@ -21,6 +32,11 @@ public class PerformanceTest {
     private List<Aula> aule;
     private List<Docente> docenti;
 
+
+/**
+ * Prepara un archivio indipendente per ogni test, con 20 aule,
+ * 20 docenti e 10.000 prenotazioni senza sovrapposizioni.
+ */
     @BeforeEach
     public void setUp() throws AulaFlowException {
         archivio = new ArchivioDati();
@@ -41,8 +57,11 @@ public class PerformanceTest {
             docenti.add(docente);
         }
 
-        // Genera 10.000 prenotazioni valide e prive di conflitti:
-        // 250 giorni x 2 fasce orarie x 20 coppie (aula, docente) = 10.000 occorrenze
+        /**
+         * Genera 10.000 prenotazioni: 250 giorni x 2 fasce orarie
+         * x 20 coppie aula-docente. Le due fasce sono adiacenti,
+         * così i dati di prova non contengono conflitti.
+         */
         LocalDate dataBase = LocalDate.of(2025, 1, 1);
         int contatore = 0;
         for (int giorno = 0; giorno < 250; giorno++) {
@@ -60,6 +79,11 @@ public class PerformanceTest {
         assertEquals(NUMERO_PRENOTAZIONI, archivio.getPrenotazioni().size());
     }
 
+
+/** 
+* Misura l'inserimento di una prenotazione singola
+* con 10.000 prenotazioni già presenti nell'archivio.
+*/
 @Test
 @DisplayName("NFR5: inserimento singola prenotazione su archivio da 10.000 record in meno di 1000 ms")
 public void testPerformanceInserimentoCon10000Prenotazioni() throws AulaFlowException {
@@ -77,8 +101,11 @@ public void testPerformanceInserimentoCon10000Prenotazioni() throws AulaFlowExce
 }
 
 
-
-
+/**
+* Misura la ricerca delle aule disponibili
+* in fasce occupate e libere su un archivio da 10.000 prenotazioni.
+* Il tempo attuale è quello complessivo delle due ricerche.
+*/
 
 @Test
 @DisplayName("NFR5: ricerca aule disponibili su archivio da 10.000 record in meno di 1000 ms")
@@ -96,6 +123,8 @@ public void testPerformanceRicercaAuleDisponibiliCon10000Prenotazioni() throws A
         assertTrue(durataMs < SOGLIA_MASSIMA_MS,"La ricerca delle aule disponibili ha impiegato " + durataMs + " ms (limite massimo: " + SOGLIA_MASSIMA_MS + " ms).");
     }
 
+// Misura l'estrazione e l'ordinamento dell'elenco completo
+// e il filtro delle prenotazioni per una singola aula.
 
 @Test
 @DisplayName("NFR5: estrazione e ordinamento cronologico di 10.000 prenotazioni in meno di 1000 ms")

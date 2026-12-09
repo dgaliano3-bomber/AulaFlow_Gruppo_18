@@ -60,9 +60,7 @@ public class PrenotazioneService {
      * @pre aula != null && docente != null && oraInizio.isBefore(oraFine)
      * @see verificaSovrapposizioni(List)
      */
-    public Prenotazione inserisciPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo,
-                                                      String denominazione, LocalDate data,
-                                                      LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
+    public Prenotazione inserisciPrenotazioneSingola(Aula aula, Docente docente, TipoAttivita tipo,String denominazione, LocalDate data,LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
 validaParametriBase(aula, docente, tipo, denominazione, data, oraInizio, oraFine);
 
         String id = UUID.randomUUID().toString();
@@ -89,10 +87,7 @@ validaParametriBase(aula, docente, tipo, denominazione, data, oraInizio, oraFine
      * @post Tutte le occorrenze sono inserite oppure nessuna in caso di conflitto.
      * @see verificaSovrapposizioni(List)
      */
-    public List<Prenotazione> inserisciPrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipo,
-                                                              String denominazione, LocalDate dataInizio,
-                                                              LocalDate dataFine, LocalTime oraInizio,
-                                                              LocalTime oraFine) throws AulaFlowException {
+    public List<Prenotazione> inserisciPrenotazioneRicorrente(Aula aula, Docente docente, TipoAttivita tipo,String denominazione, LocalDate dataInizio,LocalDate dataFine, LocalTime oraInizio,LocalTime oraFine) throws AulaFlowException {
  validaParametriBase(aula, docente, tipo, denominazione, dataInizio, oraInizio, oraFine);
         if (dataFine == null) {
             throw new AulaFlowException("La data di fine ricorrenza non può essere nulla.");
@@ -264,9 +259,7 @@ if (idPrenotazione == null || idPrenotazione.trim().isEmpty()) {
         }
     }
 
-    private void validaParametriBase(Aula aula, Docente docente, TipoAttivita tipo,
-                                     String denominazione, LocalDate data,
-                                     LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
+    private void validaParametriBase(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDate data,LocalTime oraInizio, LocalTime oraFine) throws AulaFlowException {
         if (aula == null) {
             throw new AulaFlowException("Selezionare un'aula valida per la prenotazione.");
         }
