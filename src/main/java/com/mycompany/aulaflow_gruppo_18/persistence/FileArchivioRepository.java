@@ -6,7 +6,7 @@
  * in caso di errori di I/O (NFR3).
  * @author Gruppo 18 Damiano Calabrese
  * @date 2026-30-11
- * @version 2.0
+ * @version 2.1
  */
 
 package com.mycompany.aulaflow_gruppo_18.persistence;
@@ -14,13 +14,14 @@ package com.mycompany.aulaflow_gruppo_18.persistence;
 import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
 import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
+
 
 /**
  * @brief Implementazione della persistenza tramite serializzazione binaria su file.
@@ -54,8 +55,8 @@ public class FileArchivioRepository implements ArchivioRepository {
         if (archivio == null) {
             throw new AulaFlowException("Impossibile salvare un archivio dati nullo.");
         }
+
         File destinazione = new File(percorsoFile);
-        
         File temporaneo = new File(percorsoFile + ".tmp");
 
         try {
@@ -63,15 +64,14 @@ public class FileArchivioRepository implements ArchivioRepository {
                 destinazione.getParentFile().mkdirs();
             }
 
-            try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(temporaneo))) {
+            try (OutputStream os = Files.newOutputStream(temporaneo.toPath());
+                 ObjectOutputStream oos = new ObjectOutputStream(os)) {
                 oos.writeObject(archivio);
             }
-            
-                        Files.move(temporaneo.toPath(), destinazione.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            Files.move(temporaneo.toPath(), destinazione.toPath(), StandardCopyOption.REPLACE_EXISTING);
         } catch (IOException e) {
-           
             temporaneo.delete();
-           
             throw new AulaFlowException("Errore durante il salvataggio dell'archivio su file.", e);
         }
     }
@@ -89,35 +89,18 @@ public class FileArchivioRepository implements ArchivioRepository {
         File sorgente = new File(percorsoFile);
 
         if (!sorgente.exists()) {
-          
             return new ArchivioDati();
         }
-          try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(sorgente))) {
-           
-              Object letto = ois.readObject();
-           
+
+        try (InputStream is = Files.newInputStream(sorgente.toPath());
+             ObjectInputStream ois = new ObjectInputStream(is)) {
+            Object letto = ois.readObject();
             if (!(letto instanceof ArchivioDati)) {
-                
                 throw new AulaFlowException("Il file dell'archivio non contiene dati validi.");
             }
             return (ArchivioDati) letto;
-       
-          } catch (IOException | ClassNotFoundException | ClassCastException e) {
-            
-              throw new AulaFlowException("Errore durante il caricamento dell'archivio: file corrotto o illeggibile.", e);
+        } catch (IOException | ClassNotFoundException | ClassCastException e) {
+            throw new AulaFlowException("Errore durante il caricamento dell'archivio: file corrotto o illeggibile.", e);
         }
-   
-    
-    
-    
     }
-    
-    
-    
-    
-    
-    
-    
-
-   
-}
+    }
