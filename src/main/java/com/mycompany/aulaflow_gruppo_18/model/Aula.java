@@ -6,12 +6,14 @@
  * l'ordinamento naturale crescente per codice identificativo (FR3).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
 
 import java.io.Serializable;
+import java.util.Objects;
+
 
 
 /**
@@ -38,15 +40,35 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @post getCodice().equals(codice) && getCapienza() == capienza
      */
     public Aula(String codice, String nome, String edificio, String piano, int capienza) {
-        throw new UnsupportedOperationException("Da implementare");
-    }
+        if (codice == null || codice.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il codice dell'aula non può essere vuoto.");
+        }
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere vuoto.");
+        }
+        if (piano == null || piano.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il piano dell'aula non può essere vuoto.");
+        }
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+
+        this.codice = codice.trim();
+        this.nome = nome.trim();
+        this.edificio = edificio.trim();
+        this.piano = piano.trim();
+        this.capienza = capienza;
+    } 
 
     /**
      * @brief Restituisce il codice univoco dell'aula.
      * @return Codice identificativo dell'aula.
      */
     public String getCodice() {
-        throw new UnsupportedOperationException("Da implementare");
+        return codice;
     }
 
     /**
@@ -54,7 +76,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @return Nome dell'aula.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Da implementare");
+         return nome;
     }
 
     /**
@@ -64,7 +86,10 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @post getNome().equals(nome)
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome dell'aula non può essere vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -72,7 +97,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @return Nome o sigla dell'edificio.
      */
     public String getEdificio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return edificio;
     }
 
     /**
@@ -82,7 +107,10 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @post getEdificio().equals(edificio)
      */
     public void setEdificio(String edificio) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (edificio == null || edificio.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'edificio dell'aula non può essere vuoto.");
+        }
+        this.edificio = edificio.trim();
     }
 
     /**
@@ -90,7 +118,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @return Piano dell'edificio.
      */
     public String getPiano() {
-        throw new UnsupportedOperationException("Da implementare");
+        return piano;
     }
 
     /**
@@ -100,7 +128,10 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @post getPiano().equals(piano)
      */
     public void setPiano(String piano) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (piano == null || piano.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il piano dell'aula non può essere vuoto.");
+        }
+        this.piano = piano.trim();
     }
 
     /**
@@ -108,7 +139,7 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @return Numero di posti dell'aula.
      */
     public int getCapienza() {
-        throw new UnsupportedOperationException("Da implementare");
+       return capienza;
     }
 
     /**
@@ -118,7 +149,10 @@ public class Aula implements Serializable, Comparable<Aula> {
      * @post getCapienza() == capienza
      */
     public void setCapienza(int capienza) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (capienza <= 0) {
+            throw new IllegalArgumentException("La capienza dell'aula deve essere maggiore di zero.");
+        }
+        this.capienza = capienza;
     }
 
     /**
@@ -129,7 +163,33 @@ public class Aula implements Serializable, Comparable<Aula> {
      */
     @Override
     public int compareTo(Aula altra) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (altra == null) {
+            throw new NullPointerException("L'aula da confrontare non può essere nulla.");
+        }
+        return this.codice.compareTo(altra.codice);
+    }
+    
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Aula aula = (Aula) o;
+        return Objects.equals(codice, aula.codice);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(codice);
+    }
+
+    @Override
+    public String toString() {
+        return codice + " - " + nome + " (" + capienza + " posti)";
     }
 }
 

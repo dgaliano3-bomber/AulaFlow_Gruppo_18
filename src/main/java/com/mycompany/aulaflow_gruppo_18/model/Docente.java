@@ -6,12 +6,14 @@
  * e il cognome del docente (FR5), definendo l'ordinamento per cognome e nome (FR7).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
 
 import java.io.Serializable;
+import java.util.Locale;
+import java.util.Objects;
 
 
 
@@ -35,7 +37,19 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @post getEmail().equals(email.trim().toLowerCase())
      */
     public Docente(String email, String nome, String cognome) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (email == null || email.trim().isEmpty() || !email.contains("@")) {
+            throw new IllegalArgumentException("L'e-mail istituzionale non è valida: deve contenere il simbolo '@'.");
+        }
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome del docente non può essere vuoto.");
+        }
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il cognome del docente non può essere vuoto.");
+        }
+
+        this.email = email.trim().toLowerCase(Locale.ROOT);
+        this.nome = nome.trim();
+        this.cognome = cognome.trim();
     }
 
     /**
@@ -43,7 +57,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @return E-mail normalizzata in minuscolo.
      */
     public String getEmail() {
-        throw new UnsupportedOperationException("Da implementare");
+        return email;
     }
 
     /**
@@ -51,7 +65,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @return Nome del docente.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Da implementare");
+         return nome;
     }
 
     /**
@@ -61,7 +75,10 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @post getNome().equals(nome)
      */
     public void setNome(String nome) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (nome == null || nome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il nome del docente non può essere vuoto.");
+        }
+        this.nome = nome.trim();
     }
 
     /**
@@ -69,7 +86,7 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @return Cognome del docente.
      */
     public String getCognome() {
-        throw new UnsupportedOperationException("Da implementare");
+        return cognome;
     }
 
     /**
@@ -79,7 +96,10 @@ public class Docente implements Serializable, Comparable<Docente> {
      * @post getCognome().equals(cognome)
      */
     public void setCognome(String cognome) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (cognome == null || cognome.trim().isEmpty()) {
+            throw new IllegalArgumentException("Il cognome del docente non può essere vuoto.");
+        }
+        this.cognome = cognome.trim();
     }
 
     /**
@@ -90,7 +110,40 @@ public class Docente implements Serializable, Comparable<Docente> {
      */
     @Override
     public int compareTo(Docente altro) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (altro == null) {
+            throw new NullPointerException("Il docente da confrontare non può essere nullo.");
+        }
+        int confrontoCognome = this.cognome.compareToIgnoreCase(altro.cognome);
+        if (confrontoCognome != 0) {
+            return confrontoCognome;
+        }
+        int confrontoNome = this.nome.compareToIgnoreCase(altro.nome);
+        if (confrontoNome != 0) {
+            return confrontoNome;
+        }
+        return this.email.compareTo(altro.email);
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Docente docente = (Docente) o;
+        return Objects.equals(email, docente.email);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(email);
+    }
+
+    @Override
+    public String toString() {
+        return cognome + " " + nome + " (" + email + ")";
     }
 }
 
