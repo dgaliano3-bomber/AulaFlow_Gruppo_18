@@ -1,5 +1,5 @@
 
-package com.mycompany.aulaflow_gruppo_18.Persistence;
+package com.mycompany.aulaflow_gruppo_18.persistence;
 
 import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
 import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
@@ -29,7 +29,7 @@ import org.junit.jupiter.api.io.TempDir;
  * 2026-9-12
  */
 
-public class Filearchiviorepositorytest {
+public class FileArchivioRepositoryTest {
     @TempDir
     Path tempDir;
 
