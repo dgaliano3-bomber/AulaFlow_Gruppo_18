@@ -1,11 +1,34 @@
 
 package com.mycompany.aulaflow_gruppo_18.Persistence;
 
+import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
+import com.mycompany.aulaflow_gruppo_18.model.ArchivioDati;
+import com.mycompany.aulaflow_gruppo_18.model.Aula;
+import com.mycompany.aulaflow_gruppo_18.model.Docente;
+import com.mycompany.aulaflow_gruppo_18.model.Prenotazione;
+import com.mycompany.aulaflow_gruppo_18.model.TipoAttivita;
+import com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
 /**
  *
  * @author Damiano Calabrese
  * 2026-9-12
  */
+
 public class Filearchiviorepositorytest {
     @TempDir
     Path tempDir;
