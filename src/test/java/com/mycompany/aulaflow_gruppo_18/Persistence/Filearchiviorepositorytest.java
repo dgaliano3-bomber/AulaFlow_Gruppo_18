@@ -142,13 +142,3 @@ public class Filearchiviorepositorytest {
         assertFalse(Files.exists(tempDir.resolve("cartella_bloccante.tmp")));
     }
 }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-}
