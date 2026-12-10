@@ -6,7 +6,7 @@
  * gestendo l'appartenenza a una serie ricorrente e il calcolo delle sovrapposizioni (UCV).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
@@ -14,6 +14,8 @@ package com.mycompany.aulaflow_gruppo_18.model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.Objects;
+
 
 /**
  * @invariant aula != null && docente != null && data != null && oraInizio != null && oraFine != null && oraInizio.isBefore(oraFine)
@@ -49,7 +51,37 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
     public Prenotazione(String id, String idSerie, Aula aula, Docente docente,
                         TipoAttivita tipoAttivita, String denominazione,
                         LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (id == null || id.trim().isEmpty()) {
+            throw new IllegalArgumentException("L'identificativo della prenotazione non può essere vuoto.");
+        }
+        if (aula == null) {
+            throw new IllegalArgumentException("L'aula della prenotazione non può essere nulla.");
+        }
+        if (docente == null) {
+            throw new IllegalArgumentException("Il docente della prenotazione non può essere nullo.");
+        }
+        if (tipoAttivita == null) {
+            throw new IllegalArgumentException("Il tipo di attività non può essere nullo.");
+        }
+        if (denominazione == null || denominazione.trim().isEmpty()) {
+            throw new IllegalArgumentException("La denominazione dell'attività non può essere vuota.");
+        }
+        if (data == null) {
+            throw new IllegalArgumentException("La data della prenotazione non può essere nulla.");
+        }
+        if (oraInizio == null || oraFine == null || !oraInizio.isBefore(oraFine)) {
+            throw new IllegalArgumentException("L'ora di inizio deve essere precedente all'ora di fine.");
+        }
+
+        this.id = id.trim();
+        this.idSerie = (idSerie == null || idSerie.trim().isEmpty()) ? null : idSerie.trim();
+        this.aula = aula;
+        this.docente = docente;
+        this.tipoAttivita = tipoAttivita;
+        this.denominazione = denominazione.trim();
+        this.data = data;
+        this.oraInizio = oraInizio;
+        this.oraFine = oraFine;
     }
 
     /**
@@ -57,7 +89,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Identificativo dell'occorrenza.
      */
     public String getId() {
-        throw new UnsupportedOperationException("Da implementare");
+        return id;
     }
 
     /**
@@ -65,7 +97,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Identificativo della serie oppure null se prenotazione singola.
      */
     public String getIdSerie() {
-        throw new UnsupportedOperationException("Da implementare");
+        return idSerie;
     }
 
     /**
@@ -73,7 +105,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return true se idSerie != null, false altrimenti.
      */
     public boolean isRicorrente() {
-        throw new UnsupportedOperationException("Da implementare");
+       return idSerie != null;
     }
 
     /**
@@ -81,7 +113,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Oggetto Aula associato.
      */
     public Aula getAula() {
-        throw new UnsupportedOperationException("Da implementare");
+        return aula;
     }
 
     /**
@@ -89,7 +121,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Oggetto Docente associato.
      */
     public Docente getDocente() {
-        throw new UnsupportedOperationException("Da implementare");
+        return docente;
     }
 
     /**
@@ -97,7 +129,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Valore dell'enumerazione TipoAttivita.
      */
     public TipoAttivita getTipoAttivita() {
-        throw new UnsupportedOperationException("Da implementare");
+         return tipoAttivita;
     }
 
     /**
@@ -105,7 +137,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Nome del corso o titolo del seminario.
      */
     public String getDenominazione() {
-        throw new UnsupportedOperationException("Da implementare");
+        return denominazione;
     }
 
     /**
@@ -113,7 +145,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Data dell'occorrenza.
      */
     public LocalDate getData() {
-        throw new UnsupportedOperationException("Da implementare");
+        return data;
     }
 
     /**
@@ -121,7 +153,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Orario di inizio.
      */
     public LocalTime getOraInizio() {
-        throw new UnsupportedOperationException("Da implementare");
+        return oraInizio;
     }
 
     /**
@@ -129,7 +161,7 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @return Orario di fine.
      */
     public LocalTime getOraFine() {
-        throw new UnsupportedOperationException("Da implementare");
+        return oraFine;
     }
 
     /**
@@ -142,7 +174,13 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see siSovrapponeCon(Prenotazione)
      */
     public boolean siSovrapponeA(LocalDate dataVerifica, LocalTime inizioVerifica, LocalTime fineVerifica) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (dataVerifica == null || inizioVerifica == null || fineVerifica == null) {
+            throw new IllegalArgumentException("Data e fasce orarie da verificare non possono essere nulle.");
+        }
+        if (!this.data.equals(dataVerifica)) {
+            return false;
+        }
+        return this.oraInizio.isBefore(fineVerifica) && inizioVerifica.isBefore(this.oraFine);
     }
 
     /**
@@ -153,7 +191,10 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      * @see siSovrapponeA(LocalDate, LocalTime, LocalTime)
      */
     public boolean siSovrapponeCon(Prenotazione altra) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (altra == null) {
+            throw new IllegalArgumentException("La prenotazione da confrontare non può essere nulla.");
+        }
+        return siSovrapponeA(altra.data, altra.oraInizio, altra.oraFine);
     }
 
     /**
@@ -164,7 +205,39 @@ public class Prenotazione implements Serializable, Comparable<Prenotazione> {
      */
     @Override
     public int compareTo(Prenotazione altra) {
-        throw new UnsupportedOperationException("Da implementare");
+        if (altra == null) {
+            throw new NullPointerException("La prenotazione da confrontare non può essere nulla.");
+        }
+        int confrontoData = this.data.compareTo(altra.data);
+        if (confrontoData != 0) {
+            return confrontoData;
+        }
+        int confrontoOraInizio = this.oraInizio.compareTo(altra.oraInizio);
+        if (confrontoOraInizio != 0) {
+            return confrontoOraInizio;
+        }
+        int confrontoOraFine = this.oraFine.compareTo(altra.oraFine);
+        if (confrontoOraFine != 0) {
+            return confrontoOraFine;
+        }
+        return this.id.compareTo(altra.id);
+    }
+    
+     @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Prenotazione that = (Prenotazione) o;
+        return Objects.equals(id, that.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
 

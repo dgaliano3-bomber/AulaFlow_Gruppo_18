@@ -6,14 +6,17 @@
  * salvataggio e il caricamento unitario su file (FR18).
  * @author Gruppo 18 LIVIO DEL GIUDICE
  * @date 2026-30-11
- * @version 1.1
+ * @version 2.0
  */
 
 package com.mycompany.aulaflow_gruppo_18.model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 
 /**
  * @invariant aule != null && docenti != null && prenotazioni != null
@@ -31,7 +34,9 @@ public class ArchivioDati implements Serializable {
      * @post getAule().isEmpty() && getDocenti().isEmpty() && getPrenotazioni().isEmpty()
      */
     public ArchivioDati() {
-        throw new UnsupportedOperationException("Da implementare");
+         this.aule = new HashMap<>();
+        this.docenti = new HashMap<>();
+        this.prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -39,7 +44,7 @@ public class ArchivioDati implements Serializable {
      * @return Mappa con chiave codice aula e valore oggetto Aula.
      */
     public Map<String, Aula> getAule() {
-        throw new UnsupportedOperationException("Da implementare");
+        return aule;
     }
 
     /**
@@ -47,7 +52,7 @@ public class ArchivioDati implements Serializable {
      * @return Mappa con chiave e-mail normalizzata e valore oggetto Docente.
      */
     public Map<String, Docente> getDocenti() {
-        throw new UnsupportedOperationException("Da implementare");
+        return docenti;
     }
 
     /**
@@ -55,6 +60,6 @@ public class ArchivioDati implements Serializable {
      * @return Lista delle prenotazioni presenti in archivio.
      */
     public List<Prenotazione> getPrenotazioni() {
-        throw new UnsupportedOperationException("Da implementare");
+        return prenotazioni;
     }
 }
