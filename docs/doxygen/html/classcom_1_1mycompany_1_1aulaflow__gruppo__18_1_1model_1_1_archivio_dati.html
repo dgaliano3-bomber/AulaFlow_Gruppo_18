@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html','','classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -111,10 +111,114 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1my
   <div class="headertitle"><div class="title">com.mycompany.aulaflow_gruppo_18.model.ArchivioDati Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Contenitore aggregato serializzabile dell'intero archivio del sistema.  
+ <a href="#details">More...</a></p>
+<div class="dynheader">
+Inheritance diagram for com.mycompany.aulaflow_gruppo_18.model.ArchivioDati:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a5c9505899c27834392f5888322317ff1" id="r_a5c9505899c27834392f5888322317ff1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a5c9505899c27834392f5888322317ff1">ArchivioDati</a> ()</td></tr>
+<tr class="memdesc:a5c9505899c27834392f5888322317ff1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inizializza un archivio dati vuoto.  <br /></td></tr>
+<tr class="memitem:ab434e22629bca75d41b74f4507a8d429" id="r_ab434e22629bca75d41b74f4507a8d429"><td class="memItemLeft">Map&lt; String, <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#ab434e22629bca75d41b74f4507a8d429">getAule</a> ()</td></tr>
+<tr class="memdesc:ab434e22629bca75d41b74f4507a8d429"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la mappa delle aule registrate.  <br /></td></tr>
+<tr class="memitem:aa7300afda5f16c98f0dd7c59086bd74c" id="r_aa7300afda5f16c98f0dd7c59086bd74c"><td class="memItemLeft">Map&lt; String, <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa7300afda5f16c98f0dd7c59086bd74c">getDocenti</a> ()</td></tr>
+<tr class="memdesc:aa7300afda5f16c98f0dd7c59086bd74c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce la mappa dei docenti registrati.  <br /></td></tr>
+<tr class="memitem:adde9236f7e48caf94579df24b3da1481" id="r_adde9236f7e48caf94579df24b3da1481"><td class="memItemLeft">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#adde9236f7e48caf94579df24b3da1481">getPrenotazioni</a> ()</td></tr>
+<tr class="memdesc:adde9236f7e48caf94579df24b3da1481"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco delle prenotazioni registrate.  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><dl class="section author"><dt>Author</dt><dd>david </dd></dl>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
-<li>src/main/java/com/mycompany/aulaflow_gruppo_18/model/<b>ArchivioDati.java</b></li>
+<div class="textblock"><p>Contenitore aggregato serializzabile dell'intero archivio del sistema. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>aule != null &amp;&amp; docenti != null &amp;&amp; prenotazioni != null </dd></dl>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a5c9505899c27834392f5888322317ff1" name="a5c9505899c27834392f5888322317ff1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5c9505899c27834392f5888322317ff1">&#9670;&#160;</a></span>ArchivioDati()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">com.mycompany.aulaflow_gruppo_18.model.ArchivioDati.ArchivioDati </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inizializza un archivio dati vuoto. </p>
+<dl class="section post"><dt>Postcondition</dt><dd><a class="el" href="#ab434e22629bca75d41b74f4507a8d429" title="Restituisce la mappa delle aule registrate.">getAule()</a>.isEmpty() &amp;&amp; <a class="el" href="#aa7300afda5f16c98f0dd7c59086bd74c" title="Restituisce la mappa dei docenti registrati.">getDocenti()</a>.isEmpty() &amp;&amp; <a class="el" href="#adde9236f7e48caf94579df24b3da1481" title="Restituisce l&#39;elenco delle prenotazioni registrate.">getPrenotazioni()</a>.isEmpty() </dd></dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="ab434e22629bca75d41b74f4507a8d429" name="ab434e22629bca75d41b74f4507a8d429"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab434e22629bca75d41b74f4507a8d429">&#9670;&#160;</a></span>getAule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Map&lt; String, <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt; com.mycompany.aulaflow_gruppo_18.model.ArchivioDati.getAule </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce la mappa delle aule registrate. </p>
+<dl class="section return"><dt>Returns</dt><dd>Mappa con chiave codice aula e valore oggetto <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html" title="Entità di dominio che rappresenta un&#39;aula universitaria.">Aula</a>. </dd></dl>
+
+</div>
+</div>
+<a id="aa7300afda5f16c98f0dd7c59086bd74c" name="aa7300afda5f16c98f0dd7c59086bd74c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa7300afda5f16c98f0dd7c59086bd74c">&#9670;&#160;</a></span>getDocenti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Map&lt; String, <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt; com.mycompany.aulaflow_gruppo_18.model.ArchivioDati.getDocenti </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce la mappa dei docenti registrati. </p>
+<dl class="section return"><dt>Returns</dt><dd>Mappa con chiave e-mail normalizzata e valore oggetto <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html" title="Entità di dominio che rappresenta un docente universitario.">Docente</a>. </dd></dl>
+
+</div>
+</div>
+<a id="adde9236f7e48caf94579df24b3da1481" name="adde9236f7e48caf94579df24b3da1481"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adde9236f7e48caf94579df24b3da1481">&#9670;&#160;</a></span>getPrenotazioni()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_prenotazione.html">Prenotazione</a> &gt; com.mycompany.aulaflow_gruppo_18.model.ArchivioDati.getPrenotazioni </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'elenco delle prenotazioni registrate. </p>
+<dl class="section return"><dt>Returns</dt><dd>Lista delle prenotazioni presenti in archivio. </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/main/java/com/mycompany/aulaflow_gruppo_18/model/<a class="el" href="_archivio_dati_8java.html">ArchivioDati.java</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

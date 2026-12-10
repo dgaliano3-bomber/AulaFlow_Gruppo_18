@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_archivio_repository.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_archivio_repository.html','','interfacecom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_archivio_repository-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -111,10 +111,95 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('interfacecom_1
   <div class="headertitle"><div class="title">com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository Interface Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Interfaccia per la persistenza dell'archivio dati.  
+ <a href="#details">More...</a></p>
+<div class="dynheader">
+Inheritance diagram for com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="interfacecom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_archivio_repository.png" usemap="#com_2Emycompany_2Eaulaflow_5Fgruppo_5F18_2Epersistence_2EArchivioRepository_map" alt=""/>
+  <map id="com_2Emycompany_2Eaulaflow_5Fgruppo_5F18_2Epersistence_2EArchivioRepository_map" name="com_2Emycompany_2Eaulaflow_5Fgruppo_5F18_2Epersistence_2EArchivioRepository_map">
+<area href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_file_archivio_repository.html" title="Implementazione della persistenza tramite serializzazione binaria su file." alt="com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository" shape="rect" coords="0,56,427,80"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:ae1567b6d5fde9d00268c2f5733218ed2" id="r_ae1567b6d5fde9d00268c2f5733218ed2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae1567b6d5fde9d00268c2f5733218ed2">salva</a> (<a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a> archivio)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td></tr>
+<tr class="memdesc:ae1567b6d5fde9d00268c2f5733218ed2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Salva in modo persistente lo stato corrente dell'archivio.  <br /></td></tr>
+<tr class="memitem:a1fb26b9b7e57b174c429e0891bfe32c0" id="r_a1fb26b9b7e57b174c429e0891bfe32c0"><td class="memItemLeft"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1fb26b9b7e57b174c429e0891bfe32c0">carica</a> ()  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td></tr>
+<tr class="memdesc:a1fb26b9b7e57b174c429e0891bfe32c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Carica l'archivio dati dal supporto persistente.  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><dl class="section author"><dt>Author</dt><dd>david </dd></dl>
-</div><hr/>The documentation for this interface was generated from the following file:<ul>
-<li>src/main/java/com/mycompany/aulaflow_gruppo_18/persistence/<b>ArchivioRepository.java</b></li>
+<div class="textblock"><p>Interfaccia per la persistenza dell'archivio dati. </p>
+</div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a1fb26b9b7e57b174c429e0891bfe32c0" name="a1fb26b9b7e57b174c429e0891bfe32c0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb26b9b7e57b174c429e0891bfe32c0">&#9670;&#160;</a></span>carica()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a> com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository.carica </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Carica l'archivio dati dal supporto persistente. </p>
+<dl class="section return"><dt>Returns</dt><dd>Istanza di <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html" title="Contenitore aggregato serializzabile dell&#39;intero archivio del sistema.">ArchivioDati</a> caricata (oppure vuota al primo avvio). </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se il file è corrotto o illeggibile. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section post"><dt>Postcondition</dt><dd>Restituisce un'istanza non nulla di <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html" title="Contenitore aggregato serializzabile dell&#39;intero archivio del sistema.">ArchivioDati</a>. </dd></dl>
+
+<p>Implemented in <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_file_archivio_repository.html#a437695f757ac5e5add94ee3e2206c842">com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository</a>.</p>
+
+</div>
+</div>
+<a id="ae1567b6d5fde9d00268c2f5733218ed2" name="ae1567b6d5fde9d00268c2f5733218ed2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1567b6d5fde9d00268c2f5733218ed2">&#9670;&#160;</a></span>salva()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.persistence.ArchivioRepository.salva </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a></td>          <td class="paramname"><span class="paramname"><em>archivio</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Salva in modo persistente lo stato corrente dell'archivio. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Oggetto <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html" title="Contenitore aggregato serializzabile dell&#39;intero archivio del sistema.">ArchivioDati</a> da salvare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se si verifica un errore durante la scrittura. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>I dati dell'archivio sono memorizzati in modo integro sul supporto persistente. </dd></dl>
+
+<p>Implemented in <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_file_archivio_repository.html#abe562e525632c6716445e0f8b6c8f0e2">com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this interface was generated from the following file:<ul>
+<li>src/main/java/com/mycompany/aulaflow_gruppo_18/persistence/<a class="el" href="_archivio_repository_8java.html">ArchivioRepository.java</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
