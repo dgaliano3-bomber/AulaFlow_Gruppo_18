@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html','','classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -111,10 +111,87 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1my
   <div class="headertitle"><div class="title">com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Eccezione applicativa base del sistema AulaFlow.  
+ <a href="#details">More...</a></p>
+<div class="dynheader">
+Inheritance diagram for com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.png" alt=""/>
+ </div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a74d98b156efbb14463d711fefa7988b3" id="r_a74d98b156efbb14463d711fefa7988b3"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a74d98b156efbb14463d711fefa7988b3">AulaFlowException</a> (String messaggio)</td></tr>
+<tr class="memdesc:a74d98b156efbb14463d711fefa7988b3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova eccezione con un messaggio descrittivo in italiano.  <br /></td></tr>
+<tr class="memitem:aeee7d63ddc5e6cbce09f846fed1572a6" id="r_aeee7d63ddc5e6cbce09f846fed1572a6"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#aeee7d63ddc5e6cbce09f846fed1572a6">AulaFlowException</a> (String messaggio, Throwable causa)</td></tr>
+<tr class="memdesc:aeee7d63ddc5e6cbce09f846fed1572a6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce una nuova eccezione incapsulando la causa originale.  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><dl class="section author"><dt>Author</dt><dd>david </dd></dl>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
-<li>src/main/java/com/mycompany/aulaflow_gruppo_18/exception/<b>AulaFlowException.java</b></li>
+<div class="textblock"><p>Eccezione applicativa base del sistema AulaFlow. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a74d98b156efbb14463d711fefa7988b3" name="a74d98b156efbb14463d711fefa7988b3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a74d98b156efbb14463d711fefa7988b3">&#9670;&#160;</a></span>AulaFlowException() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException.AulaFlowException </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>messaggio</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce una nuova eccezione con un messaggio descrittivo in italiano. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">messaggio</td><td>Descrizione comprensibile dell'errore verificatosi. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>messaggio != null &amp;&amp; !messaggio.trim().isEmpty() </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>getMessage().equals(messaggio) </dd></dl>
+
+</div>
+</div>
+<a id="aeee7d63ddc5e6cbce09f846fed1572a6" name="aeee7d63ddc5e6cbce09f846fed1572a6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeee7d63ddc5e6cbce09f846fed1572a6">&#9670;&#160;</a></span>AulaFlowException() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException.AulaFlowException </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>messaggio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Throwable</td>          <td class="paramname"><span class="paramname"><em>causa</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce una nuova eccezione incapsulando la causa originale. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">messaggio</td><td>Descrizione comprensibile dell'errore verificatosi. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">causa</td><td>Eccezione tecnica originale (es. IOException). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>messaggio != null &amp;&amp; causa != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>getMessage().equals(messaggio) &amp;&amp; getCause().equals(causa) </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/main/java/com/mycompany/aulaflow_gruppo_18/exception/<a class="el" href="_aula_flow_exception_8java.html">AulaFlowException.java</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->

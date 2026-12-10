@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['prenotazione_0',['Prenotazione',['../classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_prenotazione.html',1,'com::mycompany::aulaflow_gruppo_18::model']]],
-  ['prenotazioneservice_1',['PrenotazioneService',['../classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1service_1_1_prenotazione_service.html',1,'com::mycompany::aulaflow_gruppo_18::service']]],
-  ['prenotazionipanel_2',['PrenotazioniPanel',['../classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1view_1_1_prenotazioni_panel.html',1,'com::mycompany::aulaflow_gruppo_18::view']]]
+  ['filearchiviorepository_0',['FileArchivioRepository',['../classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_file_archivio_repository.html',1,'com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository'],['../classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1persistence_1_1_file_archivio_repository.html#a6e578310ee5309dcf9ca5c482bf39135',1,'com.mycompany.aulaflow_gruppo_18.persistence.FileArchivioRepository.FileArchivioRepository()']]],
+  ['filearchiviorepository_2ejava_1',['FileArchivioRepository.java',['../_file_archivio_repository_8java.html',1,'']]]
 ];

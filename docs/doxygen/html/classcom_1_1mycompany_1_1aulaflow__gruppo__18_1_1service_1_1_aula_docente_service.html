@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', codefold.init);
   </div>
 </div>
 <script type="text/javascript">
-document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1service_1_1_aula_docente_service.html','',''); });
+document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1service_1_1_aula_docente_service.html','','classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1service_1_1_aula_docente_service-members'); });
 </script>
 <div id="container">
 <div id="doc-content">
@@ -111,10 +111,407 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classcom_1_1my
   <div class="headertitle"><div class="title">com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Servizio applicativo per la gestione delle anagrafiche di aule e docenti.  
+ <a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a81a1a1d4cbb7d4506157308022b14a5c" id="r_a81a1a1d4cbb7d4506157308022b14a5c"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a81a1a1d4cbb7d4506157308022b14a5c">AulaDocenteService</a> (<a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a> archivio)</td></tr>
+<tr class="memdesc:a81a1a1d4cbb7d4506157308022b14a5c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Costruisce il servizio collegandolo all'archivio dati.  <br /></td></tr>
+<tr class="memitem:ae1ddd4b8f3f406429ed4c17283fe72c7" id="r_ae1ddd4b8f3f406429ed4c17283fe72c7"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ae1ddd4b8f3f406429ed4c17283fe72c7">inserisciAula</a> (<a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> aula)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:ae1ddd4b8f3f406429ed4c17283fe72c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce una nuova aula verificando l'univocità del codice (UC1).  <br /></td></tr>
+<tr class="memitem:a27b813503db299141e835c71fb0e70b8" id="r_a27b813503db299141e835c71fb0e70b8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a27b813503db299141e835c71fb0e70b8">modificaAula</a> (String codice, String nuovoNome, String nuovoEdificio, String nuovoPiano, int nuovaCapienza)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:a27b813503db299141e835c71fb0e70b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica i dati di un'aula esistente mantenendo immutato il codice (UC1).  <br /></td></tr>
+<tr class="memitem:a67340760171173a22149620533b402ac" id="r_a67340760171173a22149620533b402ac"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67340760171173a22149620533b402ac">eliminaAula</a> (String codice)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:a67340760171173a22149620533b402ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un'aula solo se non ha prenotazioni associate (UC1, FR19).  <br /></td></tr>
+<tr class="memitem:a83dc94572d6815c273532cd30339b2d8" id="r_a83dc94572d6815c273532cd30339b2d8"><td class="memItemLeft">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a83dc94572d6815c273532cd30339b2d8">getElencoAuleOrdinato</a> ()</td></tr>
+<tr class="memdesc:a83dc94572d6815c273532cd30339b2d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo delle aule ordinato per codice (FR3).  <br /></td></tr>
+<tr class="memitem:a4cf830097ef2846c11e96b716eb138ca" id="r_a4cf830097ef2846c11e96b716eb138ca"><td class="memItemLeft">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#a4cf830097ef2846c11e96b716eb138ca">cercaAule</a> (String nome, String codice, Integer capienzaMinima)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:a4cf830097ef2846c11e96b716eb138ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule che soddisfano in AND i criteri compilati (UC2).  <br /></td></tr>
+<tr class="memitem:a728cdc3958253018c7aeeb734c18cbe8" id="r_a728cdc3958253018c7aeeb734c18cbe8"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a728cdc3958253018c7aeeb734c18cbe8">inserisciDocente</a> (<a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> docente)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:a728cdc3958253018c7aeeb734c18cbe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Inserisce un nuovo docente verificando l'univocità dell'e-mail (UC3).  <br /></td></tr>
+<tr class="memitem:a78f096358f8a0a7dc603940e11dd095d" id="r_a78f096358f8a0a7dc603940e11dd095d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a78f096358f8a0a7dc603940e11dd095d">modificaDocente</a> (String email, String nuovoNome, String nuovoCognome)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:a78f096358f8a0a7dc603940e11dd095d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Modifica nome e cognome di un docente mantenendo immutata l'e-mail (UC3).  <br /></td></tr>
+<tr class="memitem:af389b9df27c542eb06eeef1230e41891" id="r_af389b9df27c542eb06eeef1230e41891"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af389b9df27c542eb06eeef1230e41891">eliminaDocente</a> (String email)  throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a> </td></tr>
+<tr class="memdesc:af389b9df27c542eb06eeef1230e41891"><td class="mdescLeft">&#160;</td><td class="mdescRight">Elimina un docente solo se non ha prenotazioni associate (UC3, FR19).  <br /></td></tr>
+<tr class="memitem:abbf9fff57e144a596798090a41184de1" id="r_abbf9fff57e144a596798090a41184de1"><td class="memItemLeft">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#abbf9fff57e144a596798090a41184de1">getElencoDocentiOrdinato</a> ()</td></tr>
+<tr class="memdesc:abbf9fff57e144a596798090a41184de1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restituisce l'elenco completo dei docenti ordinato per cognome e nome (FR7).  <br /></td></tr>
+<tr class="memitem:aa1512a1ceb0f21fa0504e8f7b83c16a1" id="r_aa1512a1ceb0f21fa0504e8f7b83c16a1"><td class="memItemLeft">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt;&#160;</td><td class="memItemRight"><a class="el" href="#aa1512a1ceb0f21fa0504e8f7b83c16a1">cercaDocenti</a> (String filtroTestuale)</td></tr>
+<tr class="memdesc:aa1512a1ceb0f21fa0504e8f7b83c16a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca i docenti per frammento di cognome o e-mail istituzionale (UC4).  <br /></td></tr>
+</table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock"><dl class="section author"><dt>Author</dt><dd>david </dd></dl>
-</div><hr/>The documentation for this class was generated from the following file:<ul>
-<li>src/main/java/com/mycompany/aulaflow_gruppo_18/service/<b>AulaDocenteService.java</b></li>
+<div class="textblock"><p>Servizio applicativo per la gestione delle anagrafiche di aule e docenti. </p>
+<dl class="section invariant"><dt>Invariant</dt><dd>archivio != null </dd></dl>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a81a1a1d4cbb7d4506157308022b14a5c" name="a81a1a1d4cbb7d4506157308022b14a5c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81a1a1d4cbb7d4506157308022b14a5c">&#9670;&#160;</a></span>AulaDocenteService()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.AulaDocenteService </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_archivio_dati.html">ArchivioDati</a></td>          <td class="paramname"><span class="paramname"><em>archivio</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Costruisce il servizio collegandolo all'archivio dati. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">archivio</td><td>Archivio dati in memoria. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>archivio != null </dd></dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a4cf830097ef2846c11e96b716eb138ca" name="a4cf830097ef2846c11e96b716eb138ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cf830097ef2846c11e96b716eb138ca">&#9670;&#160;</a></span>cercaAule()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt; com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.cercaAule </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Integer</td>          <td class="paramname"><span class="paramname"><em>capienzaMinima</em></span>&#160;) throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca le aule che soddisfano in AND i criteri compilati (UC2). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">nome</td><td>Frammento del nome (case-insensitive, ignorato se vuoto/null). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Frammento del codice (ignorato se vuoto/null). </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">capienzaMinima</td><td>Capienza minima richiesta (ignorata se null). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Lista ordinata delle aule corrispondenti ai criteri. </dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se capienzaMinima &lt;= 0. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa1512a1ceb0f21fa0504e8f7b83c16a1" name="aa1512a1ceb0f21fa0504e8f7b83c16a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1512a1ceb0f21fa0504e8f7b83c16a1">&#9670;&#160;</a></span>cercaDocenti()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt; com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.cercaDocenti </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>filtroTestuale</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Cerca i docenti per frammento di cognome o e-mail istituzionale (UC4). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">filtroTestuale</td><td>Testo da ricercare (case-insensitive). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Lista ordinata dei docenti corrispondenti. </dd></dl>
+
+</div>
+</div>
+<a id="a67340760171173a22149620533b402ac" name="a67340760171173a22149620533b402ac"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67340760171173a22149620533b402ac">&#9670;&#160;</a></span>eliminaAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.eliminaAula </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina un'aula solo se non ha prenotazioni associate (UC1, FR19). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice dell'aula da rimuovere. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se l'aula non esiste o ha prenotazioni collegate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>codice != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!archivio.getAule().containsKey(codice) </dd></dl>
+
+</div>
+</div>
+<a id="af389b9df27c542eb06eeef1230e41891" name="af389b9df27c542eb06eeef1230e41891"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af389b9df27c542eb06eeef1230e41891">&#9670;&#160;</a></span>eliminaDocente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.eliminaDocente </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Elimina un docente solo se non ha prenotazioni associate (UC3, FR19). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>E-mail istituzionale del docente da eliminare. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se il docente non esiste o ha prenotazioni collegate. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>email != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>!archivio.getDocenti().containsKey(email.trim().toLowerCase()) </dd></dl>
+
+</div>
+</div>
+<a id="a83dc94572d6815c273532cd30339b2d8" name="a83dc94572d6815c273532cd30339b2d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a83dc94572d6815c273532cd30339b2d8">&#9670;&#160;</a></span>getElencoAuleOrdinato()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a> &gt; com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.getElencoAuleOrdinato </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'elenco completo delle aule ordinato per codice (FR3). </p>
+<dl class="section return"><dt>Returns</dt><dd>Lista ordinata di tutte le aule. </dd></dl>
+
+</div>
+</div>
+<a id="abbf9fff57e144a596798090a41184de1" name="abbf9fff57e144a596798090a41184de1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abbf9fff57e144a596798090a41184de1">&#9670;&#160;</a></span>getElencoDocentiOrdinato()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">List&lt; <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a> &gt; com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.getElencoDocentiOrdinato </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Restituisce l'elenco completo dei docenti ordinato per cognome e nome (FR7). </p>
+<dl class="section return"><dt>Returns</dt><dd>Lista ordinata di tutti i docenti. </dd></dl>
+
+</div>
+</div>
+<a id="ae1ddd4b8f3f406429ed4c17283fe72c7" name="ae1ddd4b8f3f406429ed4c17283fe72c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae1ddd4b8f3f406429ed4c17283fe72c7">&#9670;&#160;</a></span>inserisciAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.inserisciAula </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html">Aula</a></td>          <td class="paramname"><span class="paramname"><em>aula</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserisce una nuova aula verificando l'univocità del codice (UC1). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">aula</td><td><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_aula.html" title="Entità di dominio che rappresenta un&#39;aula universitaria.">Aula</a> da inserire. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se il codice esiste già o i dati non sono validi. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>aula != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>archivio.getAule().containsKey(aula.getCodice()) </dd></dl>
+
+</div>
+</div>
+<a id="a728cdc3958253018c7aeeb734c18cbe8" name="a728cdc3958253018c7aeeb734c18cbe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a728cdc3958253018c7aeeb734c18cbe8">&#9670;&#160;</a></span>inserisciDocente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.inserisciDocente </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html">Docente</a></td>          <td class="paramname"><span class="paramname"><em>docente</em></span></td><td>)</td>
+          <td> throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Inserisce un nuovo docente verificando l'univocità dell'e-mail (UC3). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">docente</td><td><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1model_1_1_docente.html" title="Entità di dominio che rappresenta un docente universitario.">Docente</a> da inserire. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se l'e-mail è già registrata o non valida. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>docente != null </dd></dl>
+<dl class="section post"><dt>Postcondition</dt><dd>archivio.getDocenti().containsKey(docente.getEmail()) </dd></dl>
+
+</div>
+</div>
+<a id="a27b813503db299141e835c71fb0e70b8" name="a27b813503db299141e835c71fb0e70b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27b813503db299141e835c71fb0e70b8">&#9670;&#160;</a></span>modificaAula()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.modificaAula </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>codice</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoNome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoEdificio</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoPiano</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int</td>          <td class="paramname"><span class="paramname"><em>nuovaCapienza</em></span>&#160;) throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Modifica i dati di un'aula esistente mantenendo immutato il codice (UC1). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">codice</td><td>Codice dell'aula da modificare. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoNome</td><td>Nuovo nome dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoEdificio</td><td>Nuovo edificio dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoPiano</td><td>Nuovo piano dell'aula. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovaCapienza</td><td>Nuova capienza (&gt; 0). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se l'aula non esiste o i nuovi valori non sono validi. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>codice != null &amp;&amp; nuovaCapienza &gt; 0 </dd></dl>
+
+</div>
+</div>
+<a id="a78f096358f8a0a7dc603940e11dd095d" name="a78f096358f8a0a7dc603940e11dd095d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a78f096358f8a0a7dc603940e11dd095d">&#9670;&#160;</a></span>modificaDocente()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void com.mycompany.aulaflow_gruppo_18.service.AulaDocenteService.modificaDocente </td>
+          <td>(</td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>email</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoNome</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">String</td>          <td class="paramname"><span class="paramname"><em>nuovoCognome</em></span>&#160;) throws <a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html">AulaFlowException</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Modifica nome e cognome di un docente mantenendo immutata l'e-mail (UC3). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">email</td><td>E-mail identificativa del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoNome</td><td>Nuovo nome del docente. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">nuovoCognome</td><td>Nuovo cognome del docente. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname"><a class="el" href="classcom_1_1mycompany_1_1aulaflow__gruppo__18_1_1exception_1_1_aula_flow_exception.html" title="Eccezione applicativa base del sistema AulaFlow.">AulaFlowException</a></td><td>Se il docente non esiste o i campi sono vuoti. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section pre"><dt>Precondition</dt><dd>email != null </dd></dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>src/main/java/com/mycompany/aulaflow_gruppo_18/service/<a class="el" href="_aula_docente_service_8java.html">AulaDocenteService.java</a></li>
 </ul>
 </div><!-- contents -->
 </div><!-- doc-content -->
