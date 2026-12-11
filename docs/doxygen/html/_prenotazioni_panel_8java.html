@@ -121,10 +121,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazioni_
 <code>import com.mycompany.aulaflow_gruppo_18.model.TipoAttivita;</code><br />
 <code>import com.mycompany.aulaflow_gruppo_18.service.Segreteria;</code><br />
 <code>import java.awt.BorderLayout;</code><br />
+<code>import java.awt.Color;</code><br />
+<code>import java.awt.Component;</code><br />
+<code>import java.awt.Cursor;</code><br />
+<code>import java.awt.Dimension;</code><br />
 <code>import java.awt.FlowLayout;</code><br />
+<code>import java.awt.Font;</code><br />
 <code>import java.awt.GridBagConstraints;</code><br />
 <code>import java.awt.GridBagLayout;</code><br />
 <code>import java.awt.Insets;</code><br />
+<code>import java.awt.event.MouseAdapter;</code><br />
+<code>import java.awt.event.MouseEvent;</code><br />
 <code>import java.time.LocalDate;</code><br />
 <code>import java.time.LocalTime;</code><br />
 <code>import java.time.format.DateTimeFormatter;</code><br />
@@ -132,6 +139,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazioni_
 <code>import java.util.ArrayList;</code><br />
 <code>import java.util.List;</code><br />
 <code>import javax.swing.BorderFactory;</code><br />
+<code>import javax.swing.Box;</code><br />
 <code>import javax.swing.BoxLayout;</code><br />
 <code>import javax.swing.JButton;</code><br />
 <code>import javax.swing.JCheckBox;</code><br />
@@ -143,7 +151,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_prenotazioni_
 <code>import javax.swing.JTable;</code><br />
 <code>import javax.swing.JTextField;</code><br />
 <code>import javax.swing.ListSelectionModel;</code><br />
+<code>import javax.swing.SwingConstants;</code><br />
+<code>import javax.swing.border.Border;</code><br />
+<code>import javax.swing.border.TitledBorder;</code><br />
+<code>import javax.swing.plaf.basic.BasicButtonUI;</code><br />
+<code>import javax.swing.table.DefaultTableCellRenderer;</code><br />
 <code>import javax.swing.table.DefaultTableModel;</code><br />
+<code>import javax.swing.table.JTableHeader;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -154,7 +168,7 @@ Classes</h2></td></tr>
 <div class="textblock"><p>Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità. </p>
 <p>Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r. </p><dl class="section author"><dt>Author</dt><dd>Gruppo 18 - Davide Galiano </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-30-11 </dd></dl>
-<dl class="section version"><dt>Version</dt><dd>2.0 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>2.1 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">

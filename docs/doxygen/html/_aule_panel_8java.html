@@ -118,10 +118,17 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_aule_panel_8j
 <code>import com.mycompany.aulaflow_gruppo_18.model.Aula;</code><br />
 <code>import com.mycompany.aulaflow_gruppo_18.service.Segreteria;</code><br />
 <code>import java.awt.BorderLayout;</code><br />
+<code>import java.awt.Color;</code><br />
+<code>import java.awt.Component;</code><br />
+<code>import java.awt.Cursor;</code><br />
+<code>import java.awt.Dimension;</code><br />
 <code>import java.awt.FlowLayout;</code><br />
+<code>import java.awt.Font;</code><br />
 <code>import java.awt.GridBagConstraints;</code><br />
 <code>import java.awt.GridBagLayout;</code><br />
 <code>import java.awt.Insets;</code><br />
+<code>import java.awt.event.MouseAdapter;</code><br />
+<code>import java.awt.event.MouseEvent;</code><br />
 <code>import java.util.List;</code><br />
 <code>import javax.swing.BorderFactory;</code><br />
 <code>import javax.swing.BoxLayout;</code><br />
@@ -133,7 +140,13 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_aule_panel_8j
 <code>import javax.swing.JTable;</code><br />
 <code>import javax.swing.JTextField;</code><br />
 <code>import javax.swing.ListSelectionModel;</code><br />
+<code>import javax.swing.SwingConstants;</code><br />
+<code>import javax.swing.border.Border;</code><br />
+<code>import javax.swing.border.TitledBorder;</code><br />
+<code>import javax.swing.plaf.basic.BasicButtonUI;</code><br />
+<code>import javax.swing.table.DefaultTableCellRenderer;</code><br />
 <code>import javax.swing.table.DefaultTableModel;</code><br />
+<code>import javax.swing.table.JTableHeader;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
@@ -142,9 +155,9 @@ Classes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule. </p>
-<p>Implementa l'interfaccia utente relativa ai casi d'uso UC1 e UC2. </p><dl class="section author"><dt>Author</dt><dd>Gruppo 18 - Davide Galiano </dd></dl>
+<p>Implementa l'interfaccia utente relativa ai casi d'uso UC1 e UC2. </p><dl class="section author"><dt>Author</dt><dd>Gruppo 18 - Damiano Calabrese </dd></dl>
 <dl class="section date"><dt>Date</dt><dd>2026-30-11 </dd></dl>
-<dl class="section version"><dt>Version</dt><dd>2.0 </dd></dl>
+<dl class="section version"><dt>Version</dt><dd>2.1 </dd></dl>
 </div></div><!-- contents -->
 </div><!-- doc-content -->
 <div id="page-nav" class="page-nav-panel">
