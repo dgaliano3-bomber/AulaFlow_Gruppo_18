@@ -15,12 +15,14 @@ import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 import javax.swing.BorderFactory;
@@ -36,9 +38,11 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
+import javax.swing.plaf.basic.BasicButtonUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
+
 
 
 /**
@@ -56,7 +60,7 @@ public class AulePanel extends JPanel {
     private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);
     private static final Color COLORE_TESTO = new Color(15, 23, 42);
     private static final Color COLORE_RIGA_ALTERNATA = new Color(248, 250, 252);
-    private static final Color COLORE_SELEZIONE = new Color(219, 234, 254)
+    private static final Color COLORE_SELEZIONE = new Color(219, 234, 254);
     
     private final Segreteria segreteria; ///< Riferimento alla facade Segreteria.
 
@@ -421,11 +425,6 @@ public class AulePanel extends JPanel {
     private void mostraErrore(String messaggio) {
         JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
     }
-}
-
-private void mostraErrore(String messaggio) {
-        JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
-    }
 
     private Border creaBordoCard(String titolo) {
         TitledBorder titled = BorderFactory.createTitledBorder(
@@ -473,7 +472,8 @@ private JTextField creaCampoTesto(int colonne) {
     private JButton creaPulsanteNeutro(String testo) {
         return creaPulsanteStilizzato(testo, new Color(241, 245, 249), new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
     }
-rivate JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
+    
+    private JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
         JButton btn = new JButton(testo);
         btn.setUI(new BasicButtonUI());
         btn.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -547,4 +547,5 @@ private DefaultTableCellRenderer creaCellRenderer() {
                 return lbl;
             }
         };
-    }
+}
+}
