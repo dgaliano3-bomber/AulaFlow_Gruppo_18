@@ -3,9 +3,9 @@
  * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule.
  *
  * Implementa l'interfaccia utente relativa ai casi d'uso UC1 e UC2.
- * @author Gruppo 18 - Davide Galiano
- * @date 2026-30-11
- * @version 2.0
+ * @author Gruppo 18 - Damiano Calabrese
+ * @date 2026-11-12
+ * @version 2.1
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
