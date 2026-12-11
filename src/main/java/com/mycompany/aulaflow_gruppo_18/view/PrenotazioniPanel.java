@@ -16,10 +16,17 @@ import com.mycompany.aulaflow_gruppo_18.model.Prenotazione;
 import com.mycompany.aulaflow_gruppo_18.model.TipoAttivita;
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Cursor;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
@@ -27,6 +34,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -38,7 +46,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.Border;
+import javax.swing.border.TitledBorder;
+import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
 
 /**
  * @brief Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità.
@@ -52,6 +66,14 @@ public class PrenotazioniPanel extends JPanel {
     private static final String OPZIONE_TUTTE_AULE = "-- Tutte le aule --";
     private static final String OPZIONE_TUTTI_DOCENTI = "-- Tutti i docenti --";
     private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("H:mm");
+    
+    private static final Color COLORE_SFONDO = new Color(244, 246, 249);
+    private static final Color COLORE_CARD = Color.WHITE;
+    private static final Color COLORE_BORDO = new Color(203, 213, 225);
+    private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);
+    private static final Color COLORE_TESTO = new Color(15, 23, 42);
+    private static final Color COLORE_RIGA_ALTERNATA = new Color(248, 250, 252);
+    private static final Color COLORE_SELEZIONE = new Color(219, 234, 254);
 
     private final Segreteria segreteria; ///< Riferimento alla facade Segreteria.
 
@@ -169,11 +191,13 @@ public class PrenotazioniPanel extends JPanel {
     
     private void inizializzaInterfaccia() {
         setLayout(new BorderLayout(10, 10));
+        setBackground(COLORE_SFONDO);
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel pannelloSuperiore = new JPanel();
         pannelloSuperiore.setLayout(new BoxLayout(pannelloSuperiore, BoxLayout.Y_AXIS));
         pannelloSuperiore.add(creaPannelloNuovaPrenotazione());
+        pannelloSuperiore.add(Box.createVerticalStrut(10));
         pannelloSuperiore.add(creaPannelloFiltri());
 
         add(pannelloSuperiore, BorderLayout.NORTH);
@@ -182,10 +206,12 @@ public class PrenotazioniPanel extends JPanel {
     }
 
     private JPanel creaPannelloNuovaPrenotazione() {
-        JPanel panel = new JPanel(new BorderLayout(5, 5));
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBackground(COLORE_CARD);
         panel.setBorder(BorderFactory.createTitledBorder("Nuova Prenotazione / Ricerca Aule Disponibili"));
 
         JPanel campiPanel = new JPanel(new GridBagLayout());
+        campiPanel.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(4, 6, 4, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -193,6 +219,7 @@ public class PrenotazioniPanel extends JPanel {
         cmbAula = new JComboBox<>();
         cmbDocente = new JComboBox<>();
         cmbTipoAttivita = new JComboBox<>(TipoAttivita.values());
+        
         txtDenominazione = new JTextField(18);
         txtData = new JTextField(10);
         txtData.setToolTipText("Formato AAAA-MM-GG (es. 2026-12-15)");
@@ -202,52 +229,60 @@ public class PrenotazioniPanel extends JPanel {
         txtOraFine.setToolTipText("Formato HH:MM (es. 11:00)");
 
         chkRicorrente = new JCheckBox("Ripeti ogni settimana fino al (AAAA-MM-GG):");
+        chkRicorrente.setOpaque(false);
+        chkRicorrente.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        chkRicorrente.setForeground(new Color(51, 65, 85));
+
         txtDataFineRicorrenza = new JTextField(10);
         txtDataFineRicorrenza.setEnabled(false);
+        txtDataFineRicorrenza.setBackground(new Color(241, 245, 249));
+
         chkRicorrente.addActionListener(e -> {
-            txtDataFineRicorrenza.setEnabled(chkRicorrente.isSelected());
-            if (!chkRicorrente.isSelected()) {
+            boolean attivo = chkRicorrente.isSelected();
+            txtDataFineRicorrenza.setEnabled(attivo);
+            txtDataFineRicorrenza.setBackground(attivo ? Color.WHITE : new Color(241, 245, 249));
+            if (!attivo) {
                 txtDataFineRicorrenza.setText("");
             }
         });
 
         // Riga 1: Aula, Docente
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Aula*:"), gbc);
+        campiPanel.add(creaLabel("Aula*:"), gbc);
         gbc.gridx = 1; gbc.weightx = 0.45;
         campiPanel.add(cmbAula, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Docente*:"), gbc);
+        campiPanel.add(creaLabel("Docente*:"), gbc);
         gbc.gridx = 3; gbc.gridwidth = 3; gbc.weightx = 0.55;
         campiPanel.add(cmbDocente, gbc);
         gbc.gridwidth = 1;
 
         // Riga 2: Tipo attività, Denominazione
         gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Tipo attività*:"), gbc);
+        campiPanel.add(creaLabel("Tipo attività*:"), gbc);
         gbc.gridx = 1; gbc.weightx = 0.25;
         campiPanel.add(cmbTipoAttivita, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Denominazione*:"), gbc);
+        campiPanel.add(creaLabel("Denominazione*:"), gbc);
         gbc.gridx = 3; gbc.gridwidth = 3; gbc.weightx = 0.75;
         campiPanel.add(txtDenominazione, gbc);
         gbc.gridwidth = 1;
 
         // Riga 3: Data, Ora inizio, Ora fine
         gbc.gridx = 0; gbc.gridy = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Data (AAAA-MM-GG)*:"), gbc);
+        campiPanel.add(creaLabel("Data (AAAA-MM-GG)*:"), gbc);
         gbc.gridx = 1; gbc.weightx = 0.30;
         campiPanel.add(txtData, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Ora inizio (HH:MM)*:"), gbc);
+        campiPanel.add(creaLabel("Ora inizio (HH:MM)*:"), gbc);
         gbc.gridx = 3; gbc.weightx = 0.25;
         campiPanel.add(txtOraInizio, gbc);
 
         gbc.gridx = 4; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Ora fine (HH:MM)*:"), gbc);
+        campiPanel.add(creaLabel("Ora fine (HH:MM)*:"), gbc);
         gbc.gridx = 5; gbc.weightx = 0.25;
         campiPanel.add(txtOraFine, gbc);
 
@@ -259,9 +294,11 @@ public class PrenotazioniPanel extends JPanel {
         gbc.gridwidth = 1;
 
         JPanel pulsantiPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 2));
-        JButton btnAuleDisponibili = new JButton("Aule disponibili");
-        JButton btnPrenota = new JButton("Prenota");
-        JButton btnPulisci = new JButton("Pulisci campi");
+        pulsantiPanel.setOpaque(false);
+        
+        JButton btnAuleDisponibili = creaPulsanteSecondario("Aule disponibili");
+        JButton btnPrenota = creaPulsantePrimario("Prenota");
+        JButton btnPulisci = creaPulsanteNeutro("Pulisci campi");
 
         btnAuleDisponibili.addActionListener(e -> gestisciRicercaAuleDisponibili());
         btnPrenota.addActionListener(e -> gestisciInserimentoPrenotazione());
@@ -277,11 +314,12 @@ public class PrenotazioniPanel extends JPanel {
     }
 
     private JPanel creaPannelloFiltri() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        panel.setBackground(COLORE_CARD);
         panel.setBorder(BorderFactory.createTitledBorder("Filtra Elenco Prenotazioni"));
 
-        cmbFiltroAula = new JComboBox<>();
-        cmbFiltroDocente = new JComboBox<>();
+        cmbFiltroAula = creaComboBox();
+        cmbFiltroDocente = creaComboBox();
 
         cmbFiltroAula.addActionListener(e -> {
             if (!aggiornamentoComboInCorso) {
@@ -294,7 +332,7 @@ public class PrenotazioniPanel extends JPanel {
             }
         });
 
-        JButton btnMostraTutte = new JButton("Mostra tutte");
+        JButton btnMostraTutte = creaPulsanteNeutro("Mostra tutte");
         btnMostraTutte.addActionListener(e -> {
             aggiornamentoComboInCorso = true;
             try {
@@ -306,9 +344,9 @@ public class PrenotazioniPanel extends JPanel {
             aggiornaTabella();
         });
 
-        panel.add(new JLabel("Aula:"));
+        panel.add(creaLabel("Aula:"));
         panel.add(cmbFiltroAula);
-        panel.add(new JLabel("Docente:"));
+        panel.add(creaLabel("Docente:"));
         panel.add(cmbFiltroDocente);
         panel.add(btnMostraTutte);
 
@@ -325,15 +363,44 @@ public class PrenotazioniPanel extends JPanel {
 
         tabellaPrenotazioni = new JTable(tableModel);
         tabellaPrenotazioni.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabellaPrenotazioni.getTableHeader().setReorderingAllowed(false);
+        tabellaPrenotazioni.setRowHeight(30);
+        tabellaPrenotazioni.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tabellaPrenotazioni.setForeground(COLORE_TESTO);
+        tabellaPrenotazioni.setGridColor(new Color(226, 232, 240));
+        tabellaPrenotazioni.setShowVerticalLines(false);
+        tabellaPrenotazioni.setIntercellSpacing(new Dimension(0, 1));
 
-        return new JScrollPane(tabellaPrenotazioni);
+        JTableHeader header = tabellaPrenotazioni.getTableHeader();
+        header.setReorderingAllowed(false);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
+        header.setDefaultRenderer(creaHeaderRenderer());
+
+        DefaultTableCellRenderer cellRenderer = creaCellRenderer();
+        for (int i = 0; i < tabellaPrenotazioni.getColumnCount(); i++) {
+            tabellaPrenotazioni.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
+        }
+
+        tabellaPrenotazioni.getColumnModel().getColumn(0).setPreferredWidth(95);
+        tabellaPrenotazioni.getColumnModel().getColumn(1).setPreferredWidth(75);
+        tabellaPrenotazioni.getColumnModel().getColumn(2).setPreferredWidth(75);
+        tabellaPrenotazioni.getColumnModel().getColumn(3).setPreferredWidth(150);
+        tabellaPrenotazioni.getColumnModel().getColumn(4).setPreferredWidth(150);
+        tabellaPrenotazioni.getColumnModel().getColumn(5).setPreferredWidth(85);
+        tabellaPrenotazioni.getColumnModel().getColumn(6).setPreferredWidth(210);
+        tabellaPrenotazioni.getColumnModel().getColumn(7).setPreferredWidth(120);
+
+        JScrollPane scrollPane = new JScrollPane(tabellaPrenotazioni);
+        scrollPane.getViewport().setBackground(Color.WHITE);
+        scrollPane.setBorder(BorderFactory.createLineBorder(COLORE_BORDO, 1));
+        return scrollPane;
     }
 
     private JPanel creaPannelloAzioniCancellazione() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 4));
-        JButton btnCancellaSingola = new JButton("Cancella selezionata");
-        JButton btnCancellaSerieFutura = new JButton("Cancella questa e le successive della serie");
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 4));
+        panel.setOpaque(false);
+
+        JButton btnCancellaSingola = creaPulsantePericolo("Cancella selezionata");
+        JButton btnCancellaSerieFutura = creaPulsantePericoloSecondario("Cancella questa e le successive della serie");
 
         btnCancellaSingola.addActionListener(e -> gestisciCancellazioneSingola());
         btnCancellaSerieFutura.addActionListener(e -> gestisciCancellazioneSerieFutura());
@@ -516,9 +583,161 @@ public class PrenotazioniPanel extends JPanel {
         chkRicorrente.setSelected(false);
         txtDataFineRicorrenza.setText("");
         txtDataFineRicorrenza.setEnabled(false);
+        txtDataFineRicorrenza.setBackground(new Color(241, 245, 249));
     }
 
     private void mostraErrore(String messaggio) {
         JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
+    }
+    
+    private Border creaBordoCard(String titolo) {
+        TitledBorder titled = BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                " " + titolo + " "
+        );
+        titled.setTitleFont(new Font("Segoe UI", Font.BOLD, 13));
+        titled.setTitleColor(COLORE_TITOLO_SEZIONE);
+        return BorderFactory.createCompoundBorder(
+                titled,
+                BorderFactory.createEmptyBorder(6, 10, 8, 10)
+        );
+    }
+
+    private JLabel creaLabel(String testo) {
+        JLabel label = new JLabel(testo);
+        label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        label.setForeground(new Color(51, 65, 85));
+        return label;
+    }
+
+    private JTextField creaCampoTesto(int colonne) {
+        JTextField field = new JTextField(colonne);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        field.setForeground(COLORE_TESTO);
+        field.setBackground(Color.WHITE);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                BorderFactory.createEmptyBorder(5, 8, 5, 8)
+        ));
+        return field;
+    }
+
+    private <T> JComboBox<T> creaComboBox() {
+        JComboBox<T> combo = new JComboBox<>();
+        combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        combo.setBackground(Color.WHITE);
+        return combo;
+    }
+
+    private <T> JComboBox<T> creaComboBox(T[] elementi) {
+        JComboBox<T> combo = new JComboBox<>(elementi);
+        combo.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        combo.setBackground(Color.WHITE);
+        return combo;
+    }
+
+    private JButton creaPulsantePrimario(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(37, 99, 235), new Color(29, 78, 216), Color.WHITE, new Color(29, 78, 216));
+    }
+
+    private JButton creaPulsanteSecondario(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(239, 246, 255), new Color(219, 234, 254), new Color(29, 78, 216), new Color(147, 197, 253));
+    }
+
+    private JButton creaPulsantePericolo(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(220, 38, 38), new Color(185, 28, 28), Color.WHITE, new Color(185, 28, 28));
+    }
+
+    private JButton creaPulsantePericoloSecondario(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(254, 242, 242), new Color(254, 226, 226), new Color(185, 28, 28), new Color(252, 165, 165));
+    }
+
+    private JButton creaPulsanteNeutro(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(241, 245, 249), new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
+    }
+
+    private JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
+        JButton btn = new JButton(testo);
+        btn.setUI(new BasicButtonUI());
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btn.setBackground(sfondo);
+        btn.setForeground(testoColore);
+        btn.setOpaque(true);
+        btn.setFocusPainted(false);
+        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btn.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(bordoColore, 1),
+                BorderFactory.createEmptyBorder(7, 15, 7, 15)
+        ));
+        btn.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (btn.isEnabled()) {
+                    btn.setBackground(sfondoHover);
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                btn.setBackground(sfondo);
+            }
+        });
+        return btn;
+    }
+
+    private DefaultTableCellRenderer creaHeaderRenderer() {
+        return new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel lbl = (JLabel) super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                lbl.setBackground(new Color(226, 232, 240));
+                lbl.setForeground(COLORE_TESTO);
+                lbl.setHorizontalAlignment((column <= 2 || column == 5 || column == 7)
+                        ? SwingConstants.CENTER
+                        : SwingConstants.LEFT);
+                lbl.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 1, COLORE_BORDO),
+                        BorderFactory.createEmptyBorder(0, 8, 0, 8)
+                ));
+                lbl.setOpaque(true);
+                return lbl;
+            }
+        };
+    }
+
+    private DefaultTableCellRenderer creaCellRenderer() {
+        return new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel lbl = (JLabel) super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                if (isSelected) {
+                    lbl.setBackground(COLORE_SELEZIONE);
+                    lbl.setForeground(COLORE_TITOLO_SEZIONE);
+                } else {
+                    lbl.setBackground(row % 2 == 0 ? Color.WHITE : COLORE_RIGA_ALTERNATA);
+                    if (column == 7 && "Serie settimanale".equals(String.valueOf(value))) {
+                        lbl.setForeground(new Color(29, 78, 216));
+                    } else {
+                        lbl.setForeground(COLORE_TESTO);
+                    }
+                }
+                lbl.setFont(new Font("Segoe UI",
+                        (column == 0 || (column == 7 && "Serie settimanale".equals(String.valueOf(value))))
+                                ? Font.BOLD
+                                : Font.PLAIN,
+                        13));
+                lbl.setHorizontalAlignment((column <= 2 || column == 5 || column == 7)
+                        ? SwingConstants.CENTER
+                        : SwingConstants.LEFT);
+                lbl.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 8));
+                lbl.setOpaque(true);
+                return lbl;
+            }
+        };
     }
 }
