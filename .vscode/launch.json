@@ -1,0 +1,11 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "AulaFlow (progetto completo)",
+      "request": "launch",
+      "mainClass": "com.mycompany.aulaflow_gruppo_18.view.MainFrame"
+    }
+  ]
+}

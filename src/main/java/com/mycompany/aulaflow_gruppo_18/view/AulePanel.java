@@ -432,14 +432,12 @@ public class AulePanel extends JPanel {
 
     private Border creaBordoCard(String titolo, Color coloreBordo) {
         TitledBorder titled = BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(coloreBordo, 1),
-                " " + titolo + " "
+                BorderFactory.createLineBorder(coloreBordo, 1), " " + titolo + " "
         );
         titled.setTitleFont(new Font("Segoe UI", Font.BOLD, 13));
         titled.setTitleColor(COLORE_TITOLO_SEZIONE);
         return BorderFactory.createCompoundBorder(
-                titled,
-                BorderFactory.createEmptyBorder(6, 10, 8, 10)
+                titled, BorderFactory.createEmptyBorder(6, 10, 8, 10)
         );
     }
 
@@ -519,8 +517,8 @@ public class AulePanel extends JPanel {
                 JLabel lbl = (JLabel) super.getTableCellRendererComponent(
                         table, value, isSelected, hasFocus, row, column);
                 lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
-                lbl.setBackground(new Color(226, 232, 240));
-                lbl.setForeground(COLORE_TESTO);
+                lbl.setBackground(COLORE_SELEZIONE);
+                lbl.setForeground(COLORE_TITOLO_SEZIONE);
                 lbl.setHorizontalAlignment((column == 0 || column == 3 || column == 4)
                         ? SwingConstants.CENTER
                         : SwingConstants.LEFT);
