@@ -51,6 +51,7 @@ public class MainFrame extends JFrame {
     private final AulePanel aulePanel;                  ///< Pannello dedicato alla gestione aule (UC1, UC2).
     private final DocentiPanel docentiPanel;            ///< Pannello dedicato alla gestione docenti (UC3, UC4).
     private final PrenotazioniPanel prenotazioniPanel;  ///< Pannello dedicato alle prenotazioni (UC5-UC8).
+    private JLabel lblRiepilogoStato;
 
     /**
      * @brief Costruisce la finestra principale e inizializza le schede operative.
