@@ -13,10 +13,15 @@ import com.mycompany.aulaflow_gruppo_18.exception.AulaFlowException;
 import com.mycompany.aulaflow_gruppo_18.model.Aula;
 import com.mycompany.aulaflow_gruppo_18.service.Segreteria;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.event.MouseEvent;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
@@ -28,7 +33,13 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.border.Border;
+import javax.swing.border.TitledBorder;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.JTableHeader;
+
 
 /**
  * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule.
@@ -37,7 +48,16 @@ import javax.swing.table.DefaultTableModel;
 public class AulePanel extends JPanel {
     
     private static final String[] COLONNE_TABELLA = {"Codice", "Nome", "Edificio", "Piano", "Capienza"};
-
+    
+    
+    private static final Color COLORE_SFONDO = new Color(244, 246, 249);
+    private static final Color COLORE_CARD = Color.WHITE;
+    private static final Color COLORE_BORDO = new Color(203, 213, 225);
+    private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);
+    private static final Color COLORE_TESTO = new Color(15, 23, 42);
+    private static final Color COLORE_RIGA_ALTERNATA = new Color(248, 250, 252);
+    private static final Color COLORE_SELEZIONE = new Color(219, 234, 254)
+    
     private final Segreteria segreteria; ///< Riferimento alla facade Segreteria.
 
     // Campi form anagrafica (UC1)
@@ -69,7 +89,7 @@ public class AulePanel extends JPanel {
         inizializzaInterfaccia();
         aggiornaTabella();
     }
-
+    
     /**
      * @brief Ricarica nella tabella grafica l'elenco aggiornato delle aule (FR3).
      */
@@ -95,6 +115,7 @@ public class AulePanel extends JPanel {
         panel.setBorder(BorderFactory.createTitledBorder("Dati Aula (Inserimento / Modifica)"));
 
         JPanel campiPanel = new JPanel(new GridBagLayout());
+         campiPanel.setOpaque(false);
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.insets = new Insets(4, 6, 4, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
@@ -133,6 +154,9 @@ public class AulePanel extends JPanel {
         campiPanel.add(txtPiano, gbc);
 
         JPanel pulsantiPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 2));
+        
+         pulsantiPanel.setOpaque(false);
+
         JButton btnInserisci = new JButton("Inserisci");
         JButton btnModifica = new JButton("Modifica");
         JButton btnElimina = new JButton("Elimina");
@@ -155,8 +179,10 @@ public class AulePanel extends JPanel {
 
     private JPanel creaPannelloRicerca() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
-        panel.setBorder(BorderFactory.createTitledBorder("Ricerca Aule"));
+         panel.setBackground(COLORE_CARD);
+        panel.setBorder(creaBordoCard("Ricerca Aule"));
 
+        
         txtCercaNome = new JTextField(14);
         txtCercaCodice = new JTextField(10);
         txtCercaCapienza = new JTextField(7);
@@ -194,16 +220,45 @@ public class AulePanel extends JPanel {
 
         tabellaAule = new JTable(tableModel);
         tabellaAule.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tabellaAule.getTableHeader().setReorderingAllowed(false);
+        tabellaAule.setRowHeight(30);
+        tabellaAule.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        tabellaAule.setForeground(COLORE_TESTO);
+        tabellaAule.setGridColor(new Color(226, 232, 240));
+        tabellaAule.setShowVerticalLines(false);
+        tabellaAule.setIntercellSpacing(new Dimension(0, 1));
+        
+        
+        
+        
+        JTableHeader header = tabellaAule.getTableHeader();
+       header.setReorderingAllowed(false);
+        header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
+        header.setDefaultRenderer(creaHeaderRenderer());
+        
+        DefaultTableCellRenderer cellRenderer = creaCellRenderer();
+        for (int i = 0; i < tabellaAule.getColumnCount(); i++) {
+            tabellaAule.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
+        }
+
+        tabellaAule.getColumnModel().getColumn(0).setPreferredWidth(110);
+        tabellaAule.getColumnModel().getColumn(1).setPreferredWidth(280);
+        tabellaAule.getColumnModel().getColumn(2).setPreferredWidth(160);
+        tabellaAule.getColumnModel().getColumn(3).setPreferredWidth(120);
+        tabellaAule.getColumnModel().getColumn(4).setPreferredWidth(110);
 
         tabellaAule.getSelectionModel().addListSelectionListener(e -> {
             if (!e.getValueIsAdjusting()) {
                 caricaRigaSelezionataNelForm();
             }
         });
-
-        return new JScrollPane(tabellaAule);
+        JScrollPane scrollPane = new JScrollPane(tabellaAule);
+        scrollPane.getViewport().setBackground(Color.WHITE);
+        scrollPane.setBorder(BorderFactory.createLineBorder(COLORE_BORDO, 1));
+        return scrollPane;
     }
+    
+        
+
 
     private void caricaRigaSelezionataNelForm() {
         int riga = tabellaAule.getSelectedRow();
@@ -367,3 +422,129 @@ public class AulePanel extends JPanel {
         JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
     }
 }
+
+private void mostraErrore(String messaggio) {
+        JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
+    }
+
+    private Border creaBordoCard(String titolo) {
+        TitledBorder titled = BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                " " + titolo + " "
+        );
+        titled.setTitleFont(new Font("Segoe UI", Font.BOLD, 13));
+        titled.setTitleColor(COLORE_TITOLO_SEZIONE);
+        return BorderFactory.createCompoundBorder(
+                titled,
+                BorderFactory.createEmptyBorder(6, 10, 8, 10)
+        );
+    }
+
+    private JLabel creaLabel(String testo) {
+        JLabel label = new JLabel(testo);
+        label.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        label.setForeground(new Color(51, 65, 85));
+        return label;
+    }
+private JTextField creaCampoTesto(int colonne) {
+        JTextField field = new JTextField(colonne);
+        field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+        field.setForeground(COLORE_TESTO);
+        field.setBackground(Color.WHITE);
+        field.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                BorderFactory.createEmptyBorder(5, 8, 5, 8)
+        ));
+        return field;
+    }
+
+    private JButton creaPulsantePrimario(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(37, 99, 235), new Color(29, 78, 216), Color.WHITE, new Color(29, 78, 216));
+    }
+
+    private JButton creaPulsanteSecondario(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(239, 246, 255), new Color(219, 234, 254), new Color(29, 78, 216), new Color(147, 197, 253));
+    }
+
+    private JButton creaPulsantePericolo(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(220, 38, 38), new Color(185, 28, 28), Color.WHITE, new Color(185, 28, 28));
+    }
+
+    private JButton creaPulsanteNeutro(String testo) {
+        return creaPulsanteStilizzato(testo, new Color(241, 245, 249), new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
+    }
+rivate JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
+        JButton btn = new JButton(testo);
+        btn.setUI(new BasicButtonUI());
+        btn.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        btn.setBackground(sfondo);
+        btn.setForeground(testoColore);
+        btn.setOpaque(true);
+        btn.setFocusPainted(false);
+        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        btn.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(bordoColore, 1),
+                BorderFactory.createEmptyBorder(7, 15, 7, 15)
+        ));
+        btn.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseEntered(MouseEvent e) {
+                if (btn.isEnabled()) {
+                    btn.setBackground(sfondoHover);
+                }
+            }
+
+            @Override
+            public void mouseExited(MouseEvent e) {
+                btn.setBackground(sfondo);
+            }
+        });
+        return btn;
+    }
+    
+    private DefaultTableCellRenderer creaHeaderRenderer() {
+        return new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel lbl = (JLabel) super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                lbl.setFont(new Font("Segoe UI", Font.BOLD, 12));
+                lbl.setBackground(new Color(226, 232, 240));
+                lbl.setForeground(COLORE_TESTO);
+                lbl.setHorizontalAlignment((column == 0 || column == 3 || column == 4)
+                        ? SwingConstants.CENTER
+                        : SwingConstants.LEFT);
+                lbl.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 1, COLORE_BORDO),
+                        BorderFactory.createEmptyBorder(0, 10, 0, 10)
+                ));
+                lbl.setOpaque(true);
+                return lbl;
+            }
+        };
+    }
+private DefaultTableCellRenderer creaCellRenderer() {
+        return new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable table, Object value,
+                    boolean isSelected, boolean hasFocus, int row, int column) {
+                JLabel lbl = (JLabel) super.getTableCellRendererComponent(
+                        table, value, isSelected, hasFocus, row, column);
+                if (isSelected) {
+                    lbl.setBackground(COLORE_SELEZIONE);
+                    lbl.setForeground(COLORE_TITOLO_SEZIONE);
+                } else {
+                    lbl.setBackground(row % 2 == 0 ? Color.WHITE : COLORE_RIGA_ALTERNATA);
+                    lbl.setForeground(COLORE_TESTO);
+                }
+                lbl.setFont(new Font("Segoe UI", (column == 0) ? Font.BOLD : Font.PLAIN, 13));
+                lbl.setHorizontalAlignment((column == 0 || column == 3 || column == 4)
+                        ? SwingConstants.CENTER
+                        : SwingConstants.LEFT);
+                lbl.setBorder(BorderFactory.createEmptyBorder(0, 10, 0, 10));
+                lbl.setOpaque(true);
+                return lbl;
+            }
+        };
+    }
