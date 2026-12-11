@@ -20,6 +20,7 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Image;
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.net.URL;
 import javax.imageio.ImageIO;
@@ -44,8 +45,8 @@ public class MainFrame extends JFrame {
     private static final String PERCORSO_ARCHIVIO_DEFAULT = "data/aulaflow_archivio.dat";
 
     private static final Color COLORE_PRIMARIO_SCURO = new Color(30, 58, 138);
+    private static final Color COLORE_PRIMARIO_ACCENTO = new Color(37, 99, 235);
     private static final Color COLORE_SFONDO_APP = new Color(244, 246, 249);
-    private static final Color COLORE_TESTO_HEADER_SEC = new Color(219, 234, 254);
     private static final Color COLORE_BORDO = new Color(203, 213, 225);
     private static final Color COLORE_TESTO_MUTED = new Color(71, 85, 105);
 
@@ -133,7 +134,7 @@ public class MainFrame extends JFrame {
 
         JPanel contenitoreCentrale = new JPanel(new BorderLayout());
         contenitoreCentrale.setBackground(COLORE_SFONDO_APP);
-        contenitoreCentrale.setBorder(BorderFactory.createEmptyBorder(8, 10, 4, 10));
+        contenitoreCentrale.setBorder(BorderFactory.createEmptyBorder(10, 10, 4, 10));
         contenitoreCentrale.add(tabbedPane, BorderLayout.CENTER);
 
         setLayout(new BorderLayout());
@@ -148,28 +149,41 @@ public class MainFrame extends JFrame {
 
     private JPanel creaHeader() {
         JPanel header = new JPanel(new BorderLayout());
-        header.setBackground(COLORE_PRIMARIO_SCURO);
-        header.setBorder(BorderFactory.createEmptyBorder(12, 20, 12, 20));
+        header.setBackground(Color.WHITE);
+        header.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 3, 0, COLORE_PRIMARIO_ACCENTO),
+                BorderFactory.createEmptyBorder(10, 20, 10, 20)
+        ));
 
-        JPanel sinistra = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 0));
+        JPanel sinistra = new JPanel(new FlowLayout(FlowLayout.LEFT, 14, 0));
         sinistra.setOpaque(false);
 
         ImageIcon logoIcon = caricaLogo();
         if (logoIcon != null) {
             JLabel lblLogo = new JLabel(logoIcon);
             sinistra.add(lblLogo);
+
+            JPanel separatore = new JPanel();
+            separatore.setPreferredSize(new Dimension(1, 38));
+            separatore.setBackground(COLORE_BORDO);
+            sinistra.add(separatore);
+
+            JLabel lblDescrizione = new JLabel("Gestione e Prenotazione Aule Universitarie");
+            lblDescrizione.setFont(new Font("Segoe UI", Font.PLAIN, 13));
+            lblDescrizione.setForeground(COLORE_TESTO_MUTED);
+            sinistra.add(lblDescrizione);
         } else {
             JPanel titoliFallback = new JPanel();
             titoliFallback.setOpaque(false);
             titoliFallback.setLayout(new BoxLayout(titoliFallback, BoxLayout.Y_AXIS));
 
-            JLabel lblTitolo = new JLabel("AulaFlow");
+            JLabel lblTitolo = new JLabel("AulaFlow — Gruppo 18");
             lblTitolo.setFont(new Font("Segoe UI", Font.BOLD, 21));
-            lblTitolo.setForeground(Color.WHITE);
+            lblTitolo.setForeground(COLORE_PRIMARIO_SCURO);
 
-            JLabel lblSottotitolo = new JLabel("Sistema di Gestione e Prenotazione Aule Universitarie — Gruppo 18");
-            lblSottotitolo.setFont(new Font("Segoe UI", Font.PLAIN, 11));
-            lblSottotitolo.setForeground(COLORE_TESTO_HEADER_SEC);
+            JLabel lblSottotitolo = new JLabel("Sistema di Gestione e Prenotazione Aule Universitarie");
+            lblSottotitolo.setFont(new Font("Segoe UI", Font.PLAIN, 12));
+            lblSottotitolo.setForeground(COLORE_TESTO_MUTED);
 
             titoliFallback.add(lblTitolo);
             titoliFallback.add(Box.createVerticalStrut(2));
@@ -178,16 +192,16 @@ public class MainFrame extends JFrame {
         }
 
         JLabel lblBadge = new JLabel("Archivio locale attivo");
-        lblBadge.setFont(new Font("Segoe UI", Font.BOLD, 11));
-        lblBadge.setForeground(Color.WHITE);
+        lblBadge.setFont(new Font("Segoe UI", Font.BOLD, 12));
+        lblBadge.setForeground(COLORE_PRIMARIO_SCURO);
         lblBadge.setOpaque(true);
-        lblBadge.setBackground(new Color(37, 99, 235));
+        lblBadge.setBackground(new Color(239, 246, 255));
         lblBadge.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(96, 165, 250), 1),
-                BorderFactory.createEmptyBorder(5, 12, 5, 12)
+                BorderFactory.createLineBorder(new Color(147, 197, 253), 1),
+                BorderFactory.createEmptyBorder(6, 14, 6, 14)
         ));
 
-        JPanel destra = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 8));
+        JPanel destra = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 12));
         destra.setOpaque(false);
         destra.add(lblBadge);
 
@@ -198,10 +212,10 @@ public class MainFrame extends JFrame {
 
     private JPanel creaFooter() {
         JPanel footer = new JPanel(new BorderLayout());
-        footer.setBackground(new Color(241, 245, 249));
+        footer.setBackground(Color.WHITE);
         footer.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, COLORE_BORDO),
-                BorderFactory.createEmptyBorder(6, 16, 6, 16)
+                BorderFactory.createEmptyBorder(7, 16, 7, 16)
         ));
 
         JLabel lblInfo = new JLabel("Gruppo 18 — Università degli Studi di Salerno");
@@ -241,9 +255,9 @@ public class MainFrame extends JFrame {
             File f = new File(p);
             if (f.exists() && f.isFile()) {
                 try {
-                    Image img = ImageIO.read(f);
+                    BufferedImage img = ImageIO.read(f);
                     if (img != null) {
-                        return new ImageIcon(img.getScaledInstance(150, 42, Image.SCALE_SMOOTH));
+                        return ridimensionaLogoProporzionale(img, 56);
                     }
                 } catch (Exception ignored) {
                     // Fallback silenzioso
@@ -253,14 +267,64 @@ public class MainFrame extends JFrame {
         try {
             URL url = getClass().getResource("/logo.png");
             if (url != null) {
-                Image img = ImageIO.read(url);
+                BufferedImage img = ImageIO.read(url);
                 if (img != null) {
-                    return new ImageIcon(img.getScaledInstance(150, 42, Image.SCALE_SMOOTH));
+                    return ridimensionaLogoProporzionale(img, 56);
                 }
             }
         } catch (Exception ignored) {
             // Fallback silenzioso
         }
         return null;
+    }
+
+    private ImageIcon ridimensionaLogoProporzionale(BufferedImage source, int altezzaTarget) {
+        BufferedImage ritagliata = ritagliaBordiBianchi(source);
+        int larghezzaTarget = (int) Math.round(
+                ((double) ritagliata.getWidth() / ritagliata.getHeight()) * altezzaTarget
+        );
+        Image scalata = ritagliata.getScaledInstance(larghezzaTarget, altezzaTarget, Image.SCALE_SMOOTH);
+        return new ImageIcon(scalata);
+    }
+
+    private BufferedImage ritagliaBordiBianchi(BufferedImage source) {
+        int width = source.getWidth();
+        int height = source.getHeight();
+        int minX = width;
+        int minY = height;
+        int maxX = -1;
+        int maxY = -1;
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                // Esclude l'eventuale marchio nell'angolo inferiore destro
+                if (x > width * 0.88 && y > height * 0.88) {
+                    continue;
+                }
+                int rgb = source.getRGB(x, y);
+                int alpha = (rgb >> 24) & 0xff;
+                int r = (rgb >> 16) & 0xff;
+                int g = (rgb >> 8) & 0xff;
+                int b = rgb & 0xff;
+                if (alpha > 20 && (r < 245 || g < 245 || b < 245)) {
+                    if (x < minX) {
+                        minX = x;
+                    }
+                    if (x > maxX) {
+                        maxX = x;
+                    }
+                    if (y < minY) {
+                        minY = y;
+                    }
+                    if (y > maxY) {
+                        maxY = y;
+                    }
+                }
+            }
+        }
+        if (maxX < minX || maxY < minY) {
+            return source;
+        }
+        return source.getSubimage(minX, minY, (maxX - minX) + 1, (maxY - minY) + 1);
     }
 }
