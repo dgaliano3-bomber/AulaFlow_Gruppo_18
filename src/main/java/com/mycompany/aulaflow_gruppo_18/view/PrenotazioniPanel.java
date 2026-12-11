@@ -5,7 +5,7 @@
  * Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 2.0
+ * @version 2.1
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
