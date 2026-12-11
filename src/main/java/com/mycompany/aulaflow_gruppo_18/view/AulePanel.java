@@ -3,9 +3,9 @@
  * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule.
  *
  * Implementa l'interfaccia utente relativa ai casi d'uso UC1 e UC2.
- * @author Gruppo 18 - Damiano Calabrese
+ * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 2.1
+ * @version 2.2
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
@@ -26,6 +26,7 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.util.List;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -39,29 +40,28 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.basic.BasicTableHeaderUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
 
-
-
 /**
  * @brief Pannello Swing per l'inserimento, modifica, cancellazione e ricerca delle aule.
  */
-
 public class AulePanel extends JPanel {
-    
+
     private static final String[] COLONNE_TABELLA = {"Codice", "Nome", "Edificio", "Piano", "Capienza"};
-    
-    
+
     private static final Color COLORE_SFONDO = new Color(244, 246, 249);
     private static final Color COLORE_CARD = Color.WHITE;
+    private static final Color COLORE_CARD_AZZURRO = new Color(232, 244, 253);
     private static final Color COLORE_BORDO = new Color(203, 213, 225);
+    private static final Color COLORE_BORDO_AZZURRO = new Color(147, 197, 253);
     private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);
     private static final Color COLORE_TESTO = new Color(15, 23, 42);
     private static final Color COLORE_RIGA_ALTERNATA = new Color(248, 250, 252);
     private static final Color COLORE_SELEZIONE = new Color(219, 234, 254);
-    
+
     private final Segreteria segreteria; ///< Riferimento alla facade Segreteria.
 
     // Campi form anagrafica (UC1)
@@ -93,78 +93,84 @@ public class AulePanel extends JPanel {
         inizializzaInterfaccia();
         aggiornaTabella();
     }
-    
+
     /**
      * @brief Ricarica nella tabella grafica l'elenco aggiornato delle aule (FR3).
      */
     public void aggiornaTabella() {
         popolaTabella(segreteria.getAule());
     }
-    
+
     private void inizializzaInterfaccia() {
         setLayout(new BorderLayout(10, 10));
+        setBackground(COLORE_SFONDO);
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel pannelloSuperiore = new JPanel();
+        pannelloSuperiore.setOpaque(false);
         pannelloSuperiore.setLayout(new BoxLayout(pannelloSuperiore, BoxLayout.Y_AXIS));
         pannelloSuperiore.add(creaPannelloForm());
+        pannelloSuperiore.add(Box.createVerticalStrut(10));
         pannelloSuperiore.add(creaPannelloRicerca());
 
         add(pannelloSuperiore, BorderLayout.NORTH);
         add(creaPannelloTabella(), BorderLayout.CENTER);
     }
-    
+
     private JPanel creaPannelloForm() {
-        JPanel panel = new JPanel(new BorderLayout(5, 5));
-        panel.setBorder(BorderFactory.createTitledBorder("Dati Aula (Inserimento / Modifica)"));
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setOpaque(true);
+        panel.setBackground(COLORE_CARD_AZZURRO);
+        panel.setBorder(creaBordoCard("Dati Aula (Inserimento / Modifica)", COLORE_BORDO_AZZURRO));
 
         JPanel campiPanel = new JPanel(new GridBagLayout());
-         campiPanel.setOpaque(false);
+        campiPanel.setOpaque(true);
+        campiPanel.setBackground(COLORE_CARD_AZZURRO);
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 6, 4, 6);
+        gbc.insets = new Insets(5, 6, 5, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        txtCodice = new JTextField(10);
-        txtNome = new JTextField(16);
-        txtEdificio = new JTextField(10);
-        txtPiano = new JTextField(8);
-        txtCapienza = new JTextField(8);
+        txtCodice = creaCampoTesto(10);
+        txtNome = creaCampoTesto(16);
+        txtEdificio = creaCampoTesto(10);
+        txtPiano = creaCampoTesto(8);
+        txtCapienza = creaCampoTesto(8);
 
         // Riga 1
         gbc.gridx = 0; gbc.gridy = 0; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Codice*:"), gbc);
+        campiPanel.add(creaLabel("Codice*:"), gbc);
         gbc.gridx = 1; gbc.weightx = 0.25;
         campiPanel.add(txtCodice, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Nome*:"), gbc);
+        campiPanel.add(creaLabel("Nome*:"), gbc);
         gbc.gridx = 3; gbc.weightx = 0.45;
         campiPanel.add(txtNome, gbc);
 
         gbc.gridx = 4; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Capienza*:"), gbc);
+        campiPanel.add(creaLabel("Capienza*:"), gbc);
         gbc.gridx = 5; gbc.weightx = 0.20;
         campiPanel.add(txtCapienza, gbc);
 
         // Riga 2
         gbc.gridx = 0; gbc.gridy = 1; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Edificio*:"), gbc);
+        campiPanel.add(creaLabel("Edificio*:"), gbc);
         gbc.gridx = 1; gbc.weightx = 0.25;
         campiPanel.add(txtEdificio, gbc);
 
         gbc.gridx = 2; gbc.weightx = 0;
-        campiPanel.add(new JLabel("Piano*:"), gbc);
+        campiPanel.add(creaLabel("Piano*:"), gbc);
         gbc.gridx = 3; gbc.weightx = 0.45;
         campiPanel.add(txtPiano, gbc);
 
         JPanel pulsantiPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 2));
-        
-         pulsantiPanel.setOpaque(false);
+        pulsantiPanel.setOpaque(true);
+        pulsantiPanel.setBackground(COLORE_CARD_AZZURRO);
 
-        JButton btnInserisci = new JButton("Inserisci");
-        JButton btnModifica = new JButton("Modifica");
-        JButton btnElimina = new JButton("Elimina");
-        JButton btnPulisci = new JButton("Pulisci campi");
+        JButton btnInserisci = creaPulsantePrimario("Inserisci");
+        JButton btnModifica = creaPulsanteBiancoAccento("Modifica");
+        JButton btnElimina = creaPulsantePericolo("Elimina");
+        JButton btnPulisci = creaPulsanteNeutro("Pulisci campi");
 
         btnInserisci.addActionListener(e -> gestisciInserimento());
         btnModifica.addActionListener(e -> gestisciModifica());
@@ -182,17 +188,17 @@ public class AulePanel extends JPanel {
     }
 
     private JPanel creaPannelloRicerca() {
-        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 5));
-         panel.setBackground(COLORE_CARD);
-        panel.setBorder(creaBordoCard("Ricerca Aule"));
+        JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        panel.setOpaque(true);
+        panel.setBackground(COLORE_CARD);
+        panel.setBorder(creaBordoCard("Ricerca Aule", COLORE_BORDO));
 
-        
-        txtCercaNome = new JTextField(14);
-        txtCercaCodice = new JTextField(10);
-        txtCercaCapienza = new JTextField(7);
+        txtCercaNome = creaCampoTesto(14);
+        txtCercaCodice = creaCampoTesto(10);
+        txtCercaCapienza = creaCampoTesto(7);
 
-        JButton btnCerca = new JButton("Cerca");
-        JButton btnMostraTutte = new JButton("Mostra tutte");
+        JButton btnCerca = creaPulsanteSecondario("Cerca");
+        JButton btnMostraTutte = creaPulsanteNeutro("Mostra tutte");
 
         btnCerca.addActionListener(e -> gestisciRicerca());
         btnMostraTutte.addActionListener(e -> {
@@ -202,11 +208,11 @@ public class AulePanel extends JPanel {
             aggiornaTabella();
         });
 
-        panel.add(new JLabel("Nome:"));
+        panel.add(creaLabel("Nome:"));
         panel.add(txtCercaNome);
-        panel.add(new JLabel("Codice:"));
+        panel.add(creaLabel("Codice:"));
         panel.add(txtCercaCodice);
-        panel.add(new JLabel("Capienza min:"));
+        panel.add(creaLabel("Capienza min:"));
         panel.add(txtCercaCapienza);
         panel.add(btnCerca);
         panel.add(btnMostraTutte);
@@ -230,17 +236,17 @@ public class AulePanel extends JPanel {
         tabellaAule.setGridColor(new Color(226, 232, 240));
         tabellaAule.setShowVerticalLines(false);
         tabellaAule.setIntercellSpacing(new Dimension(0, 1));
-        
-        
-        
-        
+
         JTableHeader header = tabellaAule.getTableHeader();
-       header.setReorderingAllowed(false);
+        header.setUI(new BasicTableHeaderUI());
+        header.setReorderingAllowed(false);
         header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
-        header.setDefaultRenderer(creaHeaderRenderer());
-        
+        DefaultTableCellRenderer headerRenderer = creaHeaderRenderer();
+        header.setDefaultRenderer(headerRenderer);
+
         DefaultTableCellRenderer cellRenderer = creaCellRenderer();
         for (int i = 0; i < tabellaAule.getColumnCount(); i++) {
+            tabellaAule.getColumnModel().getColumn(i).setHeaderRenderer(headerRenderer);
             tabellaAule.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
         }
 
@@ -255,14 +261,12 @@ public class AulePanel extends JPanel {
                 caricaRigaSelezionataNelForm();
             }
         });
+
         JScrollPane scrollPane = new JScrollPane(tabellaAule);
         scrollPane.getViewport().setBackground(Color.WHITE);
         scrollPane.setBorder(BorderFactory.createLineBorder(COLORE_BORDO, 1));
         return scrollPane;
     }
-    
-        
-
 
     private void caricaRigaSelezionataNelForm() {
         int riga = tabellaAule.getSelectedRow();
@@ -426,9 +430,9 @@ public class AulePanel extends JPanel {
         JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
     }
 
-    private Border creaBordoCard(String titolo) {
+    private Border creaBordoCard(String titolo, Color coloreBordo) {
         TitledBorder titled = BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                BorderFactory.createLineBorder(coloreBordo, 1),
                 " " + titolo + " "
         );
         titled.setTitleFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -445,7 +449,8 @@ public class AulePanel extends JPanel {
         label.setForeground(new Color(51, 65, 85));
         return label;
     }
-private JTextField creaCampoTesto(int colonne) {
+
+    private JTextField creaCampoTesto(int colonne) {
         JTextField field = new JTextField(colonne);
         field.setFont(new Font("Segoe UI", Font.PLAIN, 13));
         field.setForeground(COLORE_TESTO);
@@ -461,8 +466,12 @@ private JTextField creaCampoTesto(int colonne) {
         return creaPulsanteStilizzato(testo, new Color(37, 99, 235), new Color(29, 78, 216), Color.WHITE, new Color(29, 78, 216));
     }
 
+    private JButton creaPulsanteBiancoAccento(String testo) {
+        return creaPulsanteStilizzato(testo, Color.WHITE, new Color(219, 234, 254), new Color(29, 78, 216), COLORE_BORDO_AZZURRO);
+    }
+
     private JButton creaPulsanteSecondario(String testo) {
-        return creaPulsanteStilizzato(testo, new Color(239, 246, 255), new Color(219, 234, 254), new Color(29, 78, 216), new Color(147, 197, 253));
+        return creaPulsanteStilizzato(testo, new Color(239, 246, 255), new Color(219, 234, 254), new Color(29, 78, 216), COLORE_BORDO_AZZURRO);
     }
 
     private JButton creaPulsantePericolo(String testo) {
@@ -470,9 +479,9 @@ private JTextField creaCampoTesto(int colonne) {
     }
 
     private JButton creaPulsanteNeutro(String testo) {
-        return creaPulsanteStilizzato(testo, new Color(241, 245, 249), new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
+        return creaPulsanteStilizzato(testo, Color.WHITE, new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
     }
-    
+
     private JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
         JButton btn = new JButton(testo);
         btn.setUI(new BasicButtonUI());
@@ -501,7 +510,7 @@ private JTextField creaCampoTesto(int colonne) {
         });
         return btn;
     }
-    
+
     private DefaultTableCellRenderer creaHeaderRenderer() {
         return new DefaultTableCellRenderer() {
             @Override
@@ -524,7 +533,8 @@ private JTextField creaCampoTesto(int colonne) {
             }
         };
     }
-private DefaultTableCellRenderer creaCellRenderer() {
+
+    private DefaultTableCellRenderer creaCellRenderer() {
         return new DefaultTableCellRenderer() {
             @Override
             public Component getTableCellRendererComponent(JTable table, Object value,
@@ -547,5 +557,5 @@ private DefaultTableCellRenderer creaCellRenderer() {
                 return lbl;
             }
         };
-}
+    }
 }
