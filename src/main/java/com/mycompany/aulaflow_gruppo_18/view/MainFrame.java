@@ -6,7 +6,7 @@
  * e coordina l'aggiornamento sincronizzato delle viste.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 2.1
+ * @version 3.0
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
