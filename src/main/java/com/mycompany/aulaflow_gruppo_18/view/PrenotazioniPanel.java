@@ -67,7 +67,7 @@ public class PrenotazioniPanel extends JPanel {
     private static final String OPZIONE_TUTTI_DOCENTI = "-- Tutti i docenti --";
     private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("H:mm");
     
-    private static final Color COLORE_SFONDO = new Color(244, 246, 249);
+    private static final Color COLORE_SFONDO = new Color(20, 43, 91);
     private static final Color COLORE_CARD = Color.WHITE;
     private static final Color COLORE_BORDO = new Color(203, 213, 225);
     private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);

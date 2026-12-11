@@ -52,7 +52,7 @@ public class AulePanel extends JPanel {
 
     private static final String[] COLONNE_TABELLA = {"Codice", "Nome", "Edificio", "Piano", "Capienza"};
 
-    private static final Color COLORE_SFONDO = new Color(244, 246, 249);
+    private static final Color COLORE_SFONDO = new Color(20, 43, 91);
     private static final Color COLORE_CARD = Color.WHITE;
     private static final Color COLORE_CARD_AZZURRO = new Color(232, 244, 253);
     private static final Color COLORE_BORDO = new Color(203, 213, 225);
