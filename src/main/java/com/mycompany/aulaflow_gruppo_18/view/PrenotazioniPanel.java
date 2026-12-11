@@ -5,7 +5,7 @@
  * Implementa l'interfaccia utente relativa ai casi d'uso UC5, UC6, UC6r, UC7, UC8 e UC8r.
  * @author Gruppo 18 - Davide Galiano
  * @date 2026-30-11
- * @version 2.1
+ * @version 2.2
  */
 package com.mycompany.aulaflow_gruppo_18.view;
 
@@ -50,6 +50,7 @@ import javax.swing.SwingConstants;
 import javax.swing.border.Border;
 import javax.swing.border.TitledBorder;
 import javax.swing.plaf.basic.BasicButtonUI;
+import javax.swing.plaf.basic.BasicTableHeaderUI;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.JTableHeader;
@@ -57,7 +58,6 @@ import javax.swing.table.JTableHeader;
 /**
  * @brief Pannello Swing per la gestione completa delle prenotazioni e la ricerca disponibilità.
  */
-
 public class PrenotazioniPanel extends JPanel {
 
     private static final String[] COLONNE_TABELLA = {
@@ -66,10 +66,12 @@ public class PrenotazioniPanel extends JPanel {
     private static final String OPZIONE_TUTTE_AULE = "-- Tutte le aule --";
     private static final String OPZIONE_TUTTI_DOCENTI = "-- Tutti i docenti --";
     private static final DateTimeFormatter FORMATO_ORA = DateTimeFormatter.ofPattern("H:mm");
-    
+
     private static final Color COLORE_SFONDO = new Color(244, 246, 249);
     private static final Color COLORE_CARD = Color.WHITE;
+    private static final Color COLORE_CARD_AZZURRO = new Color(232, 244, 253);
     private static final Color COLORE_BORDO = new Color(203, 213, 225);
+    private static final Color COLORE_BORDO_AZZURRO = new Color(147, 197, 253);
     private static final Color COLORE_TITOLO_SEZIONE = new Color(30, 58, 138);
     private static final Color COLORE_TESTO = new Color(15, 23, 42);
     private static final Color COLORE_RIGA_ALTERNATA = new Color(248, 250, 252);
@@ -188,13 +190,14 @@ public class PrenotazioniPanel extends JPanel {
             aggiornamentoComboInCorso = false;
         }
     }
-    
+
     private void inizializzaInterfaccia() {
         setLayout(new BorderLayout(10, 10));
         setBackground(COLORE_SFONDO);
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel pannelloSuperiore = new JPanel();
+        pannelloSuperiore.setOpaque(false);
         pannelloSuperiore.setLayout(new BoxLayout(pannelloSuperiore, BoxLayout.Y_AXIS));
         pannelloSuperiore.add(creaPannelloNuovaPrenotazione());
         pannelloSuperiore.add(Box.createVerticalStrut(10));
@@ -207,40 +210,41 @@ public class PrenotazioniPanel extends JPanel {
 
     private JPanel creaPannelloNuovaPrenotazione() {
         JPanel panel = new JPanel(new BorderLayout(8, 8));
-        panel.setBackground(COLORE_CARD);
-        panel.setBorder(BorderFactory.createTitledBorder("Nuova Prenotazione / Ricerca Aule Disponibili"));
+        panel.setOpaque(true);
+        panel.setBackground(COLORE_CARD_AZZURRO);
+        panel.setBorder(creaBordoCard("Nuova Prenotazione / Ricerca Aule Disponibili", COLORE_BORDO_AZZURRO));
 
         JPanel campiPanel = new JPanel(new GridBagLayout());
-        campiPanel.setOpaque(false);
+        campiPanel.setOpaque(true);
+        campiPanel.setBackground(COLORE_CARD_AZZURRO);
         GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(4, 6, 4, 6);
+        gbc.insets = new Insets(5, 6, 5, 6);
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
-        cmbAula = new JComboBox<>();
-        cmbDocente = new JComboBox<>();
-        cmbTipoAttivita = new JComboBox<>(TipoAttivita.values());
-        
-        txtDenominazione = new JTextField(18);
-        txtData = new JTextField(10);
+        cmbAula = creaComboBox();
+        cmbDocente = creaComboBox();
+        cmbTipoAttivita = creaComboBox(TipoAttivita.values());
+
+        txtDenominazione = creaCampoTesto(18);
+        txtData = creaCampoTesto(10);
         txtData.setToolTipText("Formato AAAA-MM-GG (es. 2026-12-15)");
-        txtOraInizio = new JTextField(6);
+        txtOraInizio = creaCampoTesto(6);
         txtOraInizio.setToolTipText("Formato HH:MM (es. 09:00)");
-        txtOraFine = new JTextField(6);
+        txtOraFine = creaCampoTesto(6);
         txtOraFine.setToolTipText("Formato HH:MM (es. 11:00)");
 
         chkRicorrente = new JCheckBox("Ripeti ogni settimana fino al (AAAA-MM-GG):");
         chkRicorrente.setOpaque(false);
         chkRicorrente.setFont(new Font("Segoe UI", Font.BOLD, 12));
-        chkRicorrente.setForeground(new Color(51, 65, 85));
+        chkRicorrente.setForeground(new Color(30, 58, 138));
 
-        txtDataFineRicorrenza = new JTextField(10);
+        txtDataFineRicorrenza = creaCampoTesto(10);
         txtDataFineRicorrenza.setEnabled(false);
-        txtDataFineRicorrenza.setBackground(new Color(241, 245, 249));
-
+        txtDataFineRicorrenza.setBackground(new Color(226, 232, 240));
         chkRicorrente.addActionListener(e -> {
             boolean attivo = chkRicorrente.isSelected();
             txtDataFineRicorrenza.setEnabled(attivo);
-            txtDataFineRicorrenza.setBackground(attivo ? Color.WHITE : new Color(241, 245, 249));
+            txtDataFineRicorrenza.setBackground(attivo ? Color.WHITE : new Color(226, 232, 240));
             if (!attivo) {
                 txtDataFineRicorrenza.setText("");
             }
@@ -294,9 +298,10 @@ public class PrenotazioniPanel extends JPanel {
         gbc.gridwidth = 1;
 
         JPanel pulsantiPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 2));
-        pulsantiPanel.setOpaque(false);
-        
-        JButton btnAuleDisponibili = creaPulsanteSecondario("Aule disponibili");
+        pulsantiPanel.setOpaque(true);
+        pulsantiPanel.setBackground(COLORE_CARD_AZZURRO);
+
+        JButton btnAuleDisponibili = creaPulsanteBiancoAccento("Aule disponibili");
         JButton btnPrenota = creaPulsantePrimario("Prenota");
         JButton btnPulisci = creaPulsanteNeutro("Pulisci campi");
 
@@ -315,8 +320,9 @@ public class PrenotazioniPanel extends JPanel {
 
     private JPanel creaPannelloFiltri() {
         JPanel panel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
+        panel.setOpaque(true);
         panel.setBackground(COLORE_CARD);
-        panel.setBorder(BorderFactory.createTitledBorder("Filtra Elenco Prenotazioni"));
+        panel.setBorder(creaBordoCard("Filtra Elenco Prenotazioni", COLORE_BORDO));
 
         cmbFiltroAula = creaComboBox();
         cmbFiltroDocente = creaComboBox();
@@ -371,12 +377,15 @@ public class PrenotazioniPanel extends JPanel {
         tabellaPrenotazioni.setIntercellSpacing(new Dimension(0, 1));
 
         JTableHeader header = tabellaPrenotazioni.getTableHeader();
+        header.setUI(new BasicTableHeaderUI());
         header.setReorderingAllowed(false);
         header.setPreferredSize(new Dimension(header.getPreferredSize().width, 34));
-        header.setDefaultRenderer(creaHeaderRenderer());
+        DefaultTableCellRenderer headerRenderer = creaHeaderRenderer();
+        header.setDefaultRenderer(headerRenderer);
 
         DefaultTableCellRenderer cellRenderer = creaCellRenderer();
         for (int i = 0; i < tabellaPrenotazioni.getColumnCount(); i++) {
+            tabellaPrenotazioni.getColumnModel().getColumn(i).setHeaderRenderer(headerRenderer);
             tabellaPrenotazioni.getColumnModel().getColumn(i).setCellRenderer(cellRenderer);
         }
 
@@ -429,7 +438,7 @@ public class PrenotazioniPanel extends JPanel {
             sb.append("Aule disponibili il ").append(data)
               .append(" (").append(oraInizio).append(" - ").append(oraFine).append("):\n\n");
             for (Aula a : libere) {
-                sb.append("• ").append(a.getCodice())
+                sb.append("- ").append(a.getCodice())
                   .append(" - ").append(a.getNome())
                   .append(" (Edificio ").append(a.getEdificio())
                   .append(", Piano ").append(a.getPiano())
@@ -583,16 +592,16 @@ public class PrenotazioniPanel extends JPanel {
         chkRicorrente.setSelected(false);
         txtDataFineRicorrenza.setText("");
         txtDataFineRicorrenza.setEnabled(false);
-        txtDataFineRicorrenza.setBackground(new Color(241, 245, 249));
+        txtDataFineRicorrenza.setBackground(new Color(226, 232, 240));
     }
 
     private void mostraErrore(String messaggio) {
         JOptionPane.showMessageDialog(this, messaggio, "Errore", JOptionPane.ERROR_MESSAGE);
     }
-    
-    private Border creaBordoCard(String titolo) {
+
+    private Border creaBordoCard(String titolo, Color coloreBordo) {
         TitledBorder titled = BorderFactory.createTitledBorder(
-                BorderFactory.createLineBorder(COLORE_BORDO, 1),
+                BorderFactory.createLineBorder(coloreBordo, 1),
                 " " + titolo + " "
         );
         titled.setTitleFont(new Font("Segoe UI", Font.BOLD, 13));
@@ -637,11 +646,11 @@ public class PrenotazioniPanel extends JPanel {
     }
 
     private JButton creaPulsantePrimario(String testo) {
-        return creaPulsanteStilizzato(testo, new Color(37, 99, 235), new Color(29, 78, 216), Color.WHITE, new Color(29, 78, 216));
+        return creaPulsanteStilizzato(testo, new Color(37, 99, 235), new Color(29, 78, 216), Color.WHITE, new Color(30, 58, 138));
     }
 
-    private JButton creaPulsanteSecondario(String testo) {
-        return creaPulsanteStilizzato(testo, new Color(239, 246, 255), new Color(219, 234, 254), new Color(29, 78, 216), new Color(147, 197, 253));
+    private JButton creaPulsanteBiancoAccento(String testo) {
+        return creaPulsanteStilizzato(testo, Color.WHITE, new Color(219, 234, 254), new Color(29, 78, 216), new Color(96, 165, 250));
     }
 
     private JButton creaPulsantePericolo(String testo) {
@@ -653,7 +662,7 @@ public class PrenotazioniPanel extends JPanel {
     }
 
     private JButton creaPulsanteNeutro(String testo) {
-        return creaPulsanteStilizzato(testo, new Color(241, 245, 249), new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
+        return creaPulsanteStilizzato(testo, Color.WHITE, new Color(226, 232, 240), new Color(51, 65, 85), COLORE_BORDO);
     }
 
     private JButton creaPulsanteStilizzato(String testo, Color sfondo, Color sfondoHover, Color testoColore, Color bordoColore) {
